@@ -14,11 +14,17 @@ def place_needle(canvas, needle_path, pivot_img, pivot_dial, angle):
     layer = Image.new('RGBA', canvas.size); layer.paste(rot, (round(cx - R), round(cy - R)))
     return Image.alpha_composite(canvas, layer)
 def val_angle(row, v):
-    s, e, d = float(row['start_angle_deg']), float(row['end_angle_deg']), row['direction']
-    fr = (v - float(row['value_at_start'])) / (float(row['value_at_end']) - float(row['value_at_start']))
-    sw = float(row['sweep_deg'])
-    return s + (sw if d == 'clockwise' else -sw) * fr
-def pair(s): return tuple(float(x) for x in s.split(','))
+    """Needle angle (degrees clockwise from 12 o'clock) for value v, from the app fields in needle_settings.csv."""
+    s, e = float(row['start_angle']), float(row['end_angle'])
+    cw = row['clockwise'] == 'yes'
+    sweep = (e - s) % 360 if cw else (s - e) % 360
+    fr = (v - float(row['display_min'])) / (float(row['display_max']) - float(row['display_min']))
+    return s + (sweep if cw else -sweep) * fr
+def pivot_in_image(path, row):
+    """Needle Pivot X/Y (fractions of the image, from the top left) -> px from the image centre."""
+    with Image.open(path) as im:
+        w, h = im.size
+    return ((float(row['needle_pivot_x']) - 0.5) * w, (float(row['needle_pivot_y']) - 0.5) * h)
 def build(folder, rows, layout, gauge, values, disc=None):
     base = {'Three-up': f'threeup_{gauge}_base.png', 'Sub-dials': f'subdials_{gauge}_face.png'}[layout]
     c = Image.new('RGBA', (360, 360), (0, 0, 0, 255))
@@ -27,7 +33,8 @@ def build(folder, rows, layout, gauge, values, disc=None):
         gl = Image.open(f'{folder}/threeup_glow.png').convert('RGBA'); L = Image.new('RGBA', c.size); L.paste(gl, (180 - 108, 180 - 108)); c = Image.alpha_composite(c, L)
     for r in rows:
         if r['layout'] == layout and r['gauge'] == gauge:
-            c = place_needle(c, f"{folder}/{r['needle_image']}", pair(r['needle_pivot_from_image_centre']), pair(r['pivot_from_dial_centre']), val_angle(r, values[r['reading']]))
+            n = f"{folder}/{r['needle_image']}"
+            c = place_needle(c, n, pivot_in_image(n, r), (float(r['center_x']), float(r['center_y'])), val_angle(r, values[r['meter']]))
     if disc:
         d = Image.open(f'{folder}/{disc}').convert('RGBA'); L = Image.new('RGBA', c.size); L.paste(d, (180 - 63, 180 - 63)); c = Image.alpha_composite(c, L)
     return c

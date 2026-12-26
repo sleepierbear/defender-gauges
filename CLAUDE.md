@@ -126,9 +126,14 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 ## Coordinates and angles (for the Revv app)
 
 - Design space is 400 × 400 units, exported at 360 px (0.9 px per unit). Angles are degrees clockwise from 12 o'clock.
-- `needle_settings.csv`: all positions are measured **from the dial centre** in px, x right and y down
-  (flip y if the app counts upward). Columns cover the needle image, its size, the pivot from the image centre,
-  the pivot from the dial centre, start/end angle, direction, sweep and the value at each end.
+- `needle_settings.csv` uses the Revv app's field names (Alex, 26 Dec 2026): layout, gauge, meter, needle_image,
+  center_x, center_y (px from the dial centre, y down), start_angle, end_angle, clockwise (yes/no), display_min,
+  display_max, unit, needle_pivot_x, needle_pivot_y (fractions of the image from its top left). Sweep, image
+  size and px pivot columns were dropped: the app doesn't take them. `docs/revv-app-setup.md` is the human
+  how-to with the same values; it ships in the zip as HOW-TO.md. `tests/test_needle_settings.py` checks the CSV
+  against the generator geometry, `gauges.SPEC` and the reference needles. Alex confirmed the app conventions:
+  angles clockwise from 12 o'clock, Display range = value at start/end angle, Needle X/Y Offset 0, Range = sensor
+  calibration.
 - The needle images in `resources/needles-original/` are what the app is configured with
   (three-up 11 × 148, sub-dials main 53 × 168, sub 17 × 58). **Keep them pixel-identical**: change only colour
   (`gen/recolour.py`), never re-render the geometry, or every app setting changes.

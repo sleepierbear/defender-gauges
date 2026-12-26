@@ -19,8 +19,9 @@ Red zones are red in both.
   are the same.
 - Numerals are now drawn in Arial Narrow (Liberation Sans Narrow on machines without it). The two fonts have
   identical widths, so every label sits where it did; only some digit shapes differ, by a hair.
-- Needle images, discs, glow and `needle_settings.csv` are unchanged, so no app settings change.
-  For the installed Three-up, re-load only `threeup_engine_base.png` (green and white). Re-loading
+- `HOW-TO.md` added. `needle_settings.csv` now uses the app's field names: Needle Pivot X/Y as fractions
+  (Three-up 0.5 / 0.991) in place of px offsets; sweep and size columns dropped. Same values, same needle positions.
+- Needle images, discs and glow are unchanged, so no app settings change. For the installed Three-up, re-load only `threeup_engine_base.png` (green and white). Re-loading
   `threeup_turbo_base.png` is optional: its scales are unchanged.
 
 ## Earlier changes
@@ -46,33 +47,16 @@ Red zones are red in both.
 | `subdials_egt_face.png` | Sub-dials, EGT gauge face (boost and battery volts sub-dials), 360 × 360 px |
 | `subdials_main_needle.png` | Sub-dials main needle, 53 × 168 px |
 | `subdials_sub_needle.png` | Sub-dials sub-dial needle, 17 × 58 px |
-| `needle_settings.csv` | Pivot, angles and value range for every needle |
+| `HOW-TO.md` | Revv app setup, step by step |
+| `needle_settings.csv` | Per-meter app settings: Center X/Y, Start/End Angle, Clockwise, Display range, Needle Pivot X/Y |
 
 ## Layer order
 
 - Three-up: base dial (bottom), then the glow, then the three needles, then one centre disc (top): sheen or flat.
 - Sub-dials: face (bottom), then the needles. Their hubs are drawn into the needle images.
 
-## Setting up a needle in the Revv app
+## Setting up the Revv app
 
-1. Load the face or base dial as the background at 360 × 360 px. Don't rescale it in the app.
-2. Add the needle image for each reading. Every needle image points straight up, with its hub drawn in.
-3. Set the needle's pivot inside the image to `needle_pivot_from_image_centre`.
-4. Place that pivot on the dial at `pivot_from_dial_centre`.
-
-   All positions are measured from a centre origin, in px, with x to the right and y downwards.
-   If the app counts y upwards, flip the sign of every y value.
-5. Angles in the CSV are measured clockwise from 12 o'clock, with the needle pointing up at 0°.
-   Set the start angle, end angle and direction from the CSV.
-6. Map the channel so `value_at_start` sits at the start angle and `value_at_end` at the end angle.
-
-If the app measures angles differently (for example from 3 o'clock, or anticlockwise), convert from the CSV
-before entering them: from 3 o'clock, subtract 90°.
-
-## Channel scaling (from Revv)
-
-- Boost sensor: 0.5–4.5 V = −1 to 3 bar (relative). The faces show relative pressure.
-- Oil pressure sensor: 0.5–4.5 V = 0–150 psi (about 0–10.3 bar). The face shows 0–6 bar.
-- EGT amplifier: 0–5 V = 0–1000 °C.
-- Battery volts (2.2 kΩ / 1.0 kΩ divider on the turbo gauge's AIN1): linear, two-point setting
-  0 V = −1.6 V, 5 V = 16.0 V. The inputs pull up to 5 V internally, so a single full-scale value won't work.
+See `HOW-TO.md`: every app setting per meter (centre, angles, direction, display range, needle pivot), the image
+layers, sensor channels, calibration ranges and warnings. `needle_settings.csv` has the same per-meter values,
+with columns named after the app's fields.

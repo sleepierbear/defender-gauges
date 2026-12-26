@@ -37,7 +37,7 @@ which has no Narrow face.
 
 ```
 make venv       # once: .venv with the Python packages
-make test       # fast unit tests (tests/)
+make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv vs generator and needles
 make check      # label clearance: exits 1 if any label is < 4 design units from another marking (~1 min)
 make export     # out/: green/ + white/ + CSV + README + zip
 make preview    # export, then out/preview.png with needles placed from the CSV
@@ -64,8 +64,9 @@ Every tick is a round step, so the minor ticks are easy to read:
 - `gen/`: generator, export and check scripts
 - `tests/`: unit tests
 - `fonts/`: Liberation Sans Narrow 1.07.4 TTFs
+- `resources/needle_settings.csv`: per-meter Revv app settings (columns named after the app's fields)
 - `resources/`: drawings, photos, reference needles, needle settings, history
-- `docs/`: Revv app setup how-to (`revv-app-setup.md`), install checklist and wiring diagram (copies of the claude.ai pages)
+- `docs/`: Revv app setup how-to (`revv-app-setup.md`, shipped in the zip as HOW-TO.md), install checklist and wiring diagram (copies of the claude.ai pages)
 - `canvas/`: source of the claude.ai design canvas boards
 - `export/`: `defender-gauge-faces.zip` is the latest export; `defender-gauge-faces-2026-12-26-installed.zip` is the
   version loaded before the oil temp change
