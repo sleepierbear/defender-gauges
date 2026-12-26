@@ -160,14 +160,15 @@ resources/export_README.md    README shipped inside the export zip
 tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
-export/defender-gauge-faces.zip  latest delivered export
+export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow)
+export/defender-gauge-faces-2026-12-26-installed.zip  set loaded on the gauges before that
 ```
 
 ### Build and check
 
 Install list: see README.md. In short: `brew install librsvg` (rsvg-convert), Python 3, `make venv`
-(numpy, Pillow, opencv into `.venv/`; the Makefile uses it automatically), fonts from `fonts/` into
-`~/Library/Fonts/`. Set up on Alex's Mac on 26 Dec 2026 (also fontconfig).
+(numpy, Pillow, opencv into `.venv/`; the Makefile uses it automatically). Fonts: nothing on macOS; on
+Windows/Linux install `fonts/` (Liberation Sans Narrow). Set up on Alex's Mac on 26 Dec 2026 (also fontconfig).
 
 ```
 make test       # unit tests in tests/ (fast)
@@ -185,21 +186,17 @@ The original design/build ran in a Linux sandbox; the canvas boards were publish
 tools and are kept here in `canvas/project/` (replace only the `<svg>` gauges when updating a board).
 The wiring diagram's own generator script was not kept; edit `docs/wiring-diagram.html` directly.
 
-Fonts: the SVGs ask for 'Barlow Condensed', then 'Roboto Condensed', 'Arial Narrow', sans-serif. On the machine
-that made the installed PNGs, neither Barlow nor Roboto Condensed resolved, so the numerals render in
-**Liberation Sans Narrow** (fontconfig's substitute for 'Arial Narrow'). Install `fonts-liberation`
-(Liberation Sans Narrow) to reproduce them. With Barlow Condensed installed the numerals would change, so after
-exporting on a new machine, diff against `export/defender-gauge-faces.zip`, then re-run `runcheck.py`.
-Label fitting measures real rendered text, so it adapts to whatever font is used.
-
-On macOS (checked 26 Dec 2026): real Arial Narrow ships with the OS (`/System/Library/Fonts/Supplemental`), and
-Homebrew's rsvg-convert resolves fonts through CoreText, so `FONTCONFIG_FILE` tricks have no effect and
-'Arial Narrow' always gives real Arial Narrow, even with Liberation installed. Homebrew's `font-liberation`
-cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results against the delivered zip:
-- as-is (Arial Narrow): discs, glow and needles byte-identical; faces differ only in glyph shapes, positions hold.
-- with 'Liberation Sans Narrow' named first in `gauges.FONT` (tested by patching, source not changed):
-  Sub-dials faces within anti-aliasing (max 16/255); Three-up faces have a few labels shifted sub-pixel
-  (max 50/255), because fit_radius measures ink with the local rasterizer.
+Fonts (26 Dec 2026): `gauges.FONT` asks for 'Arial Narrow', 'Liberation Sans Narrow', then 'Barlow Condensed',
+'Roboto Condensed', sans-serif. Alex chose Arial Narrow as the default (he could not tell the two apart in a
+side-by-side sample) with Liberation Sans Narrow 1.07.4 (`fonts/`) as the open-source alternative for non-Mac
+machines. Arial Narrow ships with macOS but not with Windows 10/11 or Linux (checked against Microsoft's font
+lists and the core fonts package; links in README). The two are metric-compatible, so label positions match.
+Before this, the font list started with Barlow/Roboto Condensed, neither of which resolved, and the PNGs
+installed until 26 Dec 2026 (`export/defender-gauge-faces-2026-12-26-installed.zip`) were drawn in Liberation
+Sans Narrow on Linux. Moving Arial Narrow to the front left the Mac export pixel-identical (it was already
+picking Arial Narrow). Homebrew's rsvg-convert resolves fonts through CoreText, so fontconfig settings have no
+effect on macOS. Label fitting measures real rendered text, so it adapts to whatever font is used; re-run
+`make check` after any font change.
 
 ## Online references
 
@@ -225,7 +222,8 @@ cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results aga
 - Everything is installed and fully working: both gauges, all sensors including the Revv EGT kit.
 - Oil temp scale (Three-up and Sub-dials) changed from 12.5 °C ticks (labels 50/75/100/125/150) to 10 °C ticks
   labelled 50/70/90/110/130/150, so every scale steps evenly. Range, red zone, needles and CSV unchanged.
-  Not yet in `export/defender-gauge-faces.zip` (pending the font decision: Arial Narrow vs Liberation first).
+  In `export/defender-gauge-faces.zip` (26 Dec 2026, Arial Narrow). Only the face/base PNGs changed; needles,
+  discs, glow and CSV are pixel-identical to the installed set. To load: `threeup_engine_base.png` (green, white).
 - Three-up installed. The latest export adds white needles to the daylight set, keeps labels clear of ticks on
   every scale, strengthens the Three-up dividers, and mirrors the top-left icon/unit to match the top-right.
   Ticks, red zones, needles and CSV are unchanged from the installed version.

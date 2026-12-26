@@ -7,7 +7,9 @@ import math
 
 LUM = "{{lum}}"        # luminous marking colour (tweakable)
 NEEDLE = "{{needle}}"  # needle colour (tweakable)
-FONT = "font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-weight:600"
+# Arial Narrow ships with macOS (and Microsoft Office). Elsewhere install Liberation Sans Narrow 1.07.4 (fonts/),
+# its open-source, metric-compatible equivalent: same widths, so labels land in the same places.
+FONT = "font-family:'Arial Narrow','Liberation Sans Narrow','Barlow Condensed','Roboto Condensed',sans-serif;font-weight:600"
 
 
 def pt(cx, cy, r, a):

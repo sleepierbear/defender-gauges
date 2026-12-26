@@ -12,7 +12,18 @@ Both folders use the same file names, sizes and positions, so `needle_settings.c
 Needles are red in `green/` and off-white (#f4f1e8) in `white/`, to match the original fuel gauge.
 Red zones are red in both.
 
-## Changes in this version
+## Changes in this version (26 Dec 2026)
+
+- Oil temp scale (Three-up engine and Sub-dials water): 10 °C ticks, labelled 50/70/90/110/130/150, in place of
+  12.5 °C ticks labelled 50/75/100/125/150, so each minor tick is a round number. Range and red zone (130–150)
+  are the same.
+- Numerals are now drawn in Arial Narrow (Liberation Sans Narrow on machines without it). The two fonts have
+  identical widths, so every label sits where it did; only some digit shapes differ, by a hair.
+- Needle images, discs, glow and `needle_settings.csv` are unchanged, so no app settings change.
+  For the installed Three-up, re-load only `threeup_engine_base.png` (green and white). Re-loading
+  `threeup_turbo_base.png` is optional: its scales are unchanged.
+
+## Earlier changes
 
 - `white/` needles are now off-white. Same size and pivot as before, so no app settings change.
 - Numerals are set in from the ticks so none touch, on every scale.

@@ -12,18 +12,26 @@ Full project context, decisions, wiring and references are in **CLAUDE.md** (Cla
 | librsvg | `brew install librsvg` | `rsvg-convert` renders the SVGs to PNG |
 | fontconfig | `brew install fontconfig` | optional: `fc-list` / `fc-match` to inspect fonts |
 | numpy, Pillow, opencv-python-headless | `make venv` (creates `.venv/` from `requirements.txt`) | image maths and the clearance test |
-| Liberation Sans Narrow 1.07.4 | copy `fonts/*.ttf` to `~/Library/Fonts/` | the font the installed PNGs were drawn with |
+| Liberation Sans Narrow 1.07.4 | Windows/Linux only: install `fonts/*.ttf` (Windows: right-click, Install; Linux: copy to `~/.local/share/fonts/`, then `fc-cache -f`) | open-source stand-in for Arial Narrow |
 
-Font notes:
-- `fonts/` holds the four Liberation Sans Narrow TTFs from Debian's `fonts-liberation_1.07.4-11_all.deb`
-  (https://deb.debian.org/debian/pool/main/f/fonts-liberation/, SHA-256
-  `efd381517f958b01969343634ffcbdd60056be7779af84c6f53a005090430204`). The Homebrew cask `font-liberation`
-  is version 2.x, which has **no** Narrow face.
-- macOS ships real Arial Narrow, and Homebrew's rsvg-convert picks fonts through CoreText, not fontconfig.
-  The SVGs ask for 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', so on a Mac the numerals render in
-  **Arial Narrow** even with Liberation installed. It is metric-compatible: labels land in the same places, with
-  slightly different glyph shapes. Faces without text (discs, glow, needles) export byte-for-byte identical to
-  `export/defender-gauge-faces.zip`.
+### Fonts
+
+The numerals use **Arial Narrow** (`gauges.FONT` asks for 'Arial Narrow', then 'Liberation Sans Narrow').
+
+- **macOS:** Arial Narrow ships with the OS (`/System/Library/Fonts/Supplemental`). Nothing to install.
+- **Windows 10/11:** Arial Narrow is not included (it comes with Microsoft Office). It is not in Microsoft's font
+  lists: https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list,
+  https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list. Install Office or the fonts in `fonts/`.
+- **Linux:** not included, and not in the Microsoft core fonts package
+  (https://en.wikipedia.org/wiki/Core_fonts_for_the_Web). Install the fonts in `fonts/`. fontconfig's
+  `30-metric-aliases.conf` also maps 'Arial Narrow' to 'Liberation Sans Narrow'.
+
+Liberation Sans Narrow is the open-source (GPL v2 with font exception, `fonts/LICENSE-liberation-fonts.txt`),
+metric-compatible equivalent: identical widths, so every label lands in the same place and only some digit shapes
+differ slightly. The installed PNGs before 26 Dec 2026 were drawn in it. The TTFs come from Debian's
+`fonts-liberation_1.07.4-11_all.deb` (https://deb.debian.org/debian/pool/main/f/fonts-liberation/, SHA-256
+`efd381517f958b01969343634ffcbdd60056be7779af84c6f53a005090430204`). Homebrew's `font-liberation` cask is 2.x,
+which has no Narrow face.
 
 ## Commands
 
@@ -59,7 +67,8 @@ Every tick is a round step, so the minor ticks are easy to read:
 - `resources/`: drawings, photos, reference needles, needle settings, history
 - `docs/`: install checklist and wiring diagram (copies of the claude.ai pages)
 - `canvas/`: source of the claude.ai design canvas boards
-- `export/`: the latest delivered export (the files on the gauges)
+- `export/`: `defender-gauge-faces.zip` is the latest export; `defender-gauge-faces-2026-12-26-installed.zip` is the
+  version loaded before the oil temp change
 - `out/`: build output (not kept)
 
 ## Licence
