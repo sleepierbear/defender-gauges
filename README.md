@@ -48,3 +48,9 @@ make preview    # export, then out/preview.png with needles placed from the CSV
 - `canvas/`: source of the claude.ai design canvas boards
 - `export/`: the latest delivered export (the files on the gauges)
 - `out/`: build output (not kept)
+
+## Licence
+
+Code (`gen/`, `tests/`, `Makefile`, `requirements.txt`) is MIT (`LICENSE`). Faces, drawings, photos and documentation are
+CC BY-NC 4.0 (`LICENSE-ART.md`): reuse with credit, non-commercial. Fonts keep their own licence (`fonts/`).
+Personal project; not affiliated with Revv, Land Rover or Rovers North.
