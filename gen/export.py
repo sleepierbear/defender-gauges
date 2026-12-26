@@ -1,6 +1,6 @@
 """Export the Revv gauge layers (360x360 native) for the Three-up and Sub-dials layouts.
 
-    python3 export.py OUTDIR            -> OUTDIR/green, OUTDIR/white, needle_settings.csv, README.md
+    python3 export.py OUTDIR            -> OUTDIR/green, OUTDIR/white, needle_settings.csv, README.md, HOW-TO.md
     python3 export.py OUTDIR --zip      -> also OUTDIR/defender-gauge-faces.zip
 
 Needles are NOT re-rendered: the installed needle PNGs (resources/needles-original, red) are the
@@ -54,10 +54,11 @@ if __name__ == '__main__':
         export_set(os.path.join(root, name), lum, needle)
     shutil.copy(os.path.join(RES, 'needle_settings.csv'), os.path.join(root, 'needle_settings.csv'))
     shutil.copy(os.path.join(RES, 'export_README.md'), os.path.join(root, 'README.md'))
+    shutil.copy(os.path.join(HERE, '..', 'docs', 'revv-app-setup.md'), os.path.join(root, 'HOW-TO.md'))
     if '--zip' in sys.argv:
         zp = os.path.join(root, 'defender-gauge-faces.zip')
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
-            for base in ('README.md', 'needle_settings.csv'):
+            for base in ('README.md', 'HOW-TO.md', 'needle_settings.csv'):
                 z.write(os.path.join(root, base), base)
             for name in SETS:
                 for fn in sorted(os.listdir(os.path.join(root, name))):

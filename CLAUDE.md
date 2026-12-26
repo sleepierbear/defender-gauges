@@ -114,7 +114,7 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
   - front view: hand-built vector from `110-front-view-complex.png`, with the snorkel added, solid axle and round diff
 - **Land Rover marks:** the emblems are Alex's own Defender drawings. Alex considers adding the real logo to his own 
   gauges acceptable personal, non-commercial use, and may add it himself (e.g. as an extra layer above the disc, centred
-  at 0, 0, or in a blank-centre disc). The logo image he supplied is in `resources/reference/`. The Defender body shape is
+  at 0, 0, or in a blank-centre disc). Alex deleted the logo image he had supplied (26 Dec 2026), and it was purged from the git history. The Defender body shape is
   fine: the UK High Court refused
   JLR's shape trademark.
 - Rejected along the way (don't bring back): generic car icons ("lost all essence of Defender"), "ENGINE"/"TURBO"
@@ -126,9 +126,15 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 ## Coordinates and angles (for the Revv app)
 
 - Design space is 400 × 400 units, exported at 360 px (0.9 px per unit). Angles are degrees clockwise from 12 o'clock.
-- `needle_settings.csv`: all positions are measured **from the dial centre** in px, x right and y down
-  (flip y if the app counts upward). Columns cover the needle image, its size, the pivot from the image centre,
-  the pivot from the dial centre, start/end angle, direction, sweep and the value at each end.
+- `needle_settings.csv` uses the Revv app's field names (Alex, 26 Dec 2026): layout, gauge, meter, needle_image,
+  center_x, center_y (px from the dial centre, y down), start_angle, end_angle, clockwise (yes/no), display_min,
+  display_max, unit, needle_pivot_x, needle_pivot_y (fractions of the image from its top left). Sweep, image
+  size and px pivot columns were dropped: the app doesn't take them. `docs/revv-app-setup.md` is the human
+  how-to with the same values; it ships in the zip as HOW-TO.md. `tests/test_needle_settings.py` checks the CSV
+  against the generator geometry, `gauges.SPEC` and the reference needles. The old px pivot columns
+  (`needle_pivot_from_image_centre`) were wrong for the app (Alex): it takes Needle Pivot X/Y fractions. Alex confirmed the app conventions:
+  angles clockwise from 12 o'clock, Display range = value at start/end angle, Needle X/Y Offset 0, Range = sensor
+  calibration.
 - The needle images in `resources/needles-original/` are what the app is configured with
   (three-up 11 × 148, sub-dials main 53 × 168, sub 17 × 58). **Keep them pixel-identical**: change only colour
   (`gen/recolour.py`), never re-render the geometry, or every app setting changes.
@@ -137,6 +143,8 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 
 ```
 CLAUDE.md                     this file
+CLAUDE.local.md               personal notes and private claude.ai links (git-ignored, local only)
+LICENSE, LICENSE-ART.md       MIT for code; CC BY-NC 4.0 for faces, drawings, photos, docs
 README.md, Makefile           install list; make venv / test / check / export / preview
 requirements.txt, .gitignore  (.venv/ and out/ are ignored)
 gen/gauges.py                 SVG generator: G class, scales, icons, SPEC ranges, all layouts, emblems
@@ -146,28 +154,31 @@ gen/export.py                 builds green/ and white/ sets (+ --zip)
 gen/recolour.py               recolours a needle PNG, keeping alpha and the dark hub
 gen/clearance.py, runcheck.py label-clearance test (runcheck exits 1 if any gap < MIN_GAP = 4.0)
 gen/composite.py              rebuilds a gauge from exported layers + CSV (verification)
+gen/volts_cal.py              battery volts two-point calibration: Range min/max from two readings (make volts-cal)
 gen/preview.py                preview sheet of an export folder, needles placed from the CSV
+gen/readme_sample.py          README sample image (make sample -> docs/images/threeup-sample.png)
 resources/drawings/           Alex's Defender drawings (his own work)
 resources/photos/             original dash; installed Three-up gauges (Dec 2026)
 resources/needles-original/   reference needle PNGs (red) the app is set up with
 resources/needle_settings.csv needle settings for the app
-resources/previews-history/   design-iteration previews, incl. the latest composite
-resources/history/            early generator version and early export README (superseded, for reference)
-resources/reference/          Land Rover logo image Alex supplied (not used by the generator)
+docs/revv-app-setup.md        Revv app how-to: meters, images (incl. dark mode glow), sensors, battery voltage calibration, needles
 docs/install-checklist.md     install checklist (to buy, to check, sources)
 docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
 resources/export_README.md    README shipped inside the export zip
 tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
+tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC and reference needles
+tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
-export/defender-gauge-faces.zip  latest delivered export
+export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow)
+export/defender-gauge-faces-2026-12-26-installed.zip  set loaded on the gauges before that
 ```
 
 ### Build and check
 
 Install list: see README.md. In short: `brew install librsvg` (rsvg-convert), Python 3, `make venv`
-(numpy, Pillow, opencv into `.venv/`; the Makefile uses it automatically), fonts from `fonts/` into
-`~/Library/Fonts/`. Set up on Alex's Mac on 26 Dec 2026 (also fontconfig).
+(numpy, Pillow, opencv into `.venv/`; the Makefile uses it automatically). Fonts: nothing on macOS; on
+Windows/Linux install `fonts/` (Liberation Sans Narrow). Set up on Alex's Mac on 26 Dec 2026 (also fontconfig).
 
 ```
 make test       # unit tests in tests/ (fast)
@@ -176,30 +187,30 @@ make export     # green/ + white/ + CSV + README + zip in out/
 make preview    # out/preview.png, needles placed from needle_settings.csv
 ```
 
-Measured on the Mac (26 Dec 2026): `make check` PASS, smallest gap 4.25 (Three-up engine, "75"); next is the
-Sub-dials EGT "bar" at 4.64.
+Measured on the Mac (26 Dec 2026, after the oil temp change): `make check` PASS, smallest gap 4.64 (Sub-dials EGT
+"bar"); Three-up engine 5.09.
 
-Git: made a git repo on 26 Dec 2026, to be pushed to Alex's GitHub. Work on branches and open PRs.
+Git: https://github.com/sleepierbear/defender-gauges, created 26 Dec 2026. Commits use the GitHub no-reply email
+(repo-local git config). Before going public the history was rewritten: no logo, no Revv screenshots (now in
+`../revv-vendor-examples/`), no personal details or private links. Work on branches and open PRs.
+Removed 26 Dec 2026 (still in the initial commit if ever needed): `resources/history/` (early generator and
+export README) and `resources/previews-history/` (design-iteration previews; `make preview` makes a current one).
 
 The original design/build ran in a Linux sandbox; the canvas boards were published with the claude.ai artifact
 tools and are kept here in `canvas/project/` (replace only the `<svg>` gauges when updating a board).
 The wiring diagram's own generator script was not kept; edit `docs/wiring-diagram.html` directly.
 
-Fonts: the SVGs ask for 'Barlow Condensed', then 'Roboto Condensed', 'Arial Narrow', sans-serif. On the machine
-that made the installed PNGs, neither Barlow nor Roboto Condensed resolved, so the numerals render in
-**Liberation Sans Narrow** (fontconfig's substitute for 'Arial Narrow'). Install `fonts-liberation`
-(Liberation Sans Narrow) to reproduce them. With Barlow Condensed installed the numerals would change, so after
-exporting on a new machine, diff against `export/defender-gauge-faces.zip`, then re-run `runcheck.py`.
-Label fitting measures real rendered text, so it adapts to whatever font is used.
-
-On macOS (checked 26 Dec 2026): real Arial Narrow ships with the OS (`/System/Library/Fonts/Supplemental`), and
-Homebrew's rsvg-convert resolves fonts through CoreText, so `FONTCONFIG_FILE` tricks have no effect and
-'Arial Narrow' always gives real Arial Narrow, even with Liberation installed. Homebrew's `font-liberation`
-cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results against the delivered zip:
-- as-is (Arial Narrow): discs, glow and needles byte-identical; faces differ only in glyph shapes, positions hold.
-- with 'Liberation Sans Narrow' named first in `gauges.FONT` (tested by patching, source not changed):
-  Sub-dials faces within anti-aliasing (max 16/255); Three-up faces have a few labels shifted sub-pixel
-  (max 50/255), because fit_radius measures ink with the local rasterizer.
+Fonts (26 Dec 2026): `gauges.FONT` asks for 'Arial Narrow', 'Liberation Sans Narrow', then 'Barlow Condensed',
+'Roboto Condensed', sans-serif. Alex chose Arial Narrow as the default (he could not tell the two apart in a
+side-by-side sample) with Liberation Sans Narrow 1.07.4 (`fonts/`) as the open-source alternative for non-Mac
+machines. Arial Narrow ships with macOS but not with Windows 10/11 or Linux (checked against Microsoft's font
+lists and the core fonts package; links in README). The two are metric-compatible, so label positions match.
+Before this, the font list started with Barlow/Roboto Condensed, neither of which resolved, and the PNGs
+installed until 26 Dec 2026 (`export/defender-gauge-faces-2026-12-26-installed.zip`) were drawn in Liberation
+Sans Narrow on Linux. Moving Arial Narrow to the front left the Mac export pixel-identical (it was already
+picking Arial Narrow). Homebrew's rsvg-convert resolves fonts through CoreText, so fontconfig settings have no
+effect on macOS. Label fitting measures real rendered text, so it adapts to whatever font is used; re-run
+`make check` after any font change.
 
 ## Online references
 
@@ -223,6 +234,10 @@ cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results aga
 ## Status (26 Dec 2026, updated)
 
 - Everything is installed and fully working: both gauges, all sensors including the Revv EGT kit.
+- Oil temp scale (Three-up and Sub-dials) changed from 12.5 °C ticks (labels 50/75/100/125/150) to 10 °C ticks
+  labelled 50/70/90/110/130/150, so every scale steps evenly. Range, red zone, needles and CSV unchanged.
+  In `export/defender-gauge-faces.zip` (26 Dec 2026, Arial Narrow). Only the face/base PNGs changed; needles,
+  discs, glow and CSV are pixel-identical to the installed set. To load: `threeup_engine_base.png` (green, white).
 - Three-up installed. The latest export adds white needles to the daylight set, keeps labels clear of ticks on
   every scale, strengthens the Three-up dividers, and mirrors the top-left icon/unit to match the top-right.
   Ticks, red zones, needles and CSV are unchanged from the installed version.
