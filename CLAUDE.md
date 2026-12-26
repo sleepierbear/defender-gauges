@@ -1,0 +1,231 @@
+# Defender 110 auxiliary gauges (Revv)
+
+Custom faces and needles for two 52 mm Revv digital gauges in Alex's 1997 Land Rover Defender 110 300Tdi,
+drawn in the style of the original VDO instruments. The work produces PNG layers that are loaded into the Revv app.
+
+Working standard: accuracy over approximation; test before claiming, no guessing. Personal notes and private
+claude.ai links are in `CLAUDE.local.md` (git-ignored, not in the repo).
+
+## Vehicle and hardware
+
+- 1997 Defender 110, 300Tdi engine. Dash has the **Rovers North** VDO kit (roversnorth.com): digital speedo plus
+  volts, water and fuel gauges. The volts and water gauges were replaced by the two Revv gauges; the **original VDO fuel gauge stays**.
+- **Vendor: Revv (https://revvgauge.com)**: 52 mm round digital gauges, configured in the Revv app.
+  Sensors from Revv: boost, oil temperature, water temperature, oil pressure, and Revv's **complete EGT kit**
+  (Thermocouple Amplifier Kit with probe). All are fitted and working.
+- EGT probe position: exhaust manifold, in the old EGR port (EGR blanking plate), so it is **pre-turbo**.
+- Oil temperature and oil pressure senders sit on an oil filter sandwich plate.
+- The gauges were installed and powered in Dec 2026, running the Three-up layout; all sensors fitted and working by 26 Dec 2026 (see `resources/photos/installed-three-up-2026-12.jpg`).
+
+### Facts from Revv (their answers by email, Dec 2026)
+
+- Native screen 360 × 360 px. Any image format works (converted to PNG). Resize images externally, because
+  in-app scaling loses about 5% quality.
+- **Crop needle images tightly.** A full 360 × 360 needle image drops 60 fps to about 15 fps.
+- Six analog inputs per gauge: 0–5 V linear or NTC (100 Ω–50 kΩ). Analog input impedance is 3.2 kΩ.
+- No CAN data sharing between gauges yet, and no timeframe. Each gauge reads its own sensors.
+- Boost sensor: 0.5–4.5 V = −1 to 3 bar relative (0–4 bar absolute). The faces show relative pressure.
+- Pressure sensor loom: the +5 V wire is **orange**.
+- EGT Thermocouple Amplifier Kit: 0–5 V = 0–1000 °C. Revv first quoted mid-December 2026; the product page
+  later said **early to mid January 2027**.
+- Battery voltage needs an **external divider**.
+- In practice the analog inputs **pull up to 5 V through about 3.2 kΩ**, even on linear mode (measured: pin 9
+  3.8 V with the gauge unplugged, 4.0 V plugged in). A divider therefore reads with an offset and needs a
+  two-point calibration; a single full-scale value is wrong.
+
+## Wiring (as installed)
+
+Full diagram: "Defender Revv gauge wiring", a private claude.ai artifact (link in `CLAUDE.local.md`;
+a copy is in `docs/wiring-diagram.html`). It was worked out in the Claude chat "RevvGauge wiring scheme"
+(24 Dec 2026, link in `CLAUDE.local.md`), from Revv's V1 install manual and
+16-pin pinout. The install checklist is in `docs/install-checklist.md` (export of the claude.ai doc, 26 Dec 2026).
+
+Each gauge has a Revv 16-pin Molex connector. Seen from the back of the gauge: AIN1 (9) top left, AIN2 (1) top
+right, LHT (16) bottom left, CANH (8) bottom right. Check the numbers on the housing.
+
+| Pin | Loom wire | Left gauge · engine | Right gauge · turbo |
+|---|---|---|---|
+| 13 VIN | red | fused ignition 12 V (Painless, ignition-switched) | same feed |
+| 14 GND | black, split in two | leg 1 to chassis behind the dash; leg 2 = engine sensor ground bus | leg 1 chassis; leg 2 = turbo sensor ground bus |
+| 15 +5V | orange | oil pressure sensor +5 V | boost sensor +5 V and EGT amp +5 V |
+| 16 LIGHT | white/grey | dash-light feed (same as the Carling backlights), for light/dark mode | same |
+| 9 AIN1 | green | water temp sensor (NTC+) | battery divider tap |
+| 1 AIN2 | brown | oil temp sensor (NTC+) | EGT amp OUT |
+| 2 AIN3 | grey | oil pressure sensor OUT | boost sensor OUT |
+
+Leave empty on both: 3, 4, 10 (AIN5, AIN6, AIN4), 5–8 (CAN), 11–12 (outputs).
+
+- Every sensor ground, the EGT amp GND and the divider's R2 go to that gauge's **sensor ground bus**, never to
+  the engine or chassis.
+- Through the firewall: only the AIN wires, +5 V and the sensor ground legs.
+- **Battery divider:** R1 **2.2 kΩ** from the turbo gauge's red ignition feed (spliced where it joins pin 13) to
+  pin 9. R2 **1.0 kΩ** from pin 9 to the turbo sensor ground. ¼ W parts are enough (about 4 mA, 41 mW in R1).
+  Divider check with the gauge unplugged: pin 9 reads about 0.31 × battery. About full battery voltage means R2
+  has no ground; about 0.69 × battery means R1 and R2 are swapped.
+- The ignition feed (not a permanent one) means the divider draws nothing when parked.
+- Never connect the thermocouple directly to a gauge pin, and never put external voltage on pin 15.
+- After install, the coolant and oil pressure readings were swapped in the app; fixed by correcting the engine
+  gauge's input assignments.
+
+### App channel settings (as calibrated)
+
+| Reading | Gauge · input | Type | Scaling |
+|---|---|---|---|
+| Water temp | Engine · AIN1 | NTC | Revv sensor curve |
+| Oil temp | Engine · AIN2 | NTC | Revv sensor curve |
+| Oil pressure | Engine · AIN3 | Linear | 0.5 V = 0 bar, 4.5 V = 10.34 bar (150 psi); face shows 0–6 bar |
+| Boost | Turbo · AIN3 | Linear | 0.5 V = −1 bar, 4.5 V = 3 bar (relative); zero it with the engine off |
+| EGT | Turbo · AIN2 | Linear | 0 V = 0 °C, 5 V = 1000 °C; face shows 0–800 °C |
+| Volts | Turbo · AIN1 | Linear | **0 V = −1.6 V, 5 V = 16.0 V** (two-point) |
+
+Volts calibration points: 12.5 V battery → 4.0 V on pin 9 (engine off), 13.91 V → 4.4 V (running). Checked
+against a multimeter: 13.9 V running, about 12.7 V just after shutdown. The input reaches 5 V at about 16 V
+battery, the top of the dial. For more range, change R2 to 820 Ω and redo both points. Readings to two decimal
+places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by about 0.35 V.
+
+## 300Tdi ranges and red zones on the faces
+
+| Reading | Scale | Red zone | Basis |
+|---|---|---|---|
+| Water temp | 60–115 °C | above 105 | Thermostat 88 °C, 15 psi cap; Rovers North normal 198–208 °F (92–98 °C). Alex rarely sees it much above 100 and treats >105 as a major issue, so the scale is extended for resolution |
+| Oil temp | 50–150 °C | above 130 | Margin chosen by us |
+| Oil pressure | 0–6 bar | below 0.5 | 1.7–3.8 bar when warm |
+| Boost | 0–1.5 bar | above 1.1 | Factory max 0.93–1.07 bar at the wastegate T-piece |
+| EGT | 0–800 °C, full numbers | above 720 | 720 °C pre-turbo limit |
+| Volts (Three-up) | 11–17 V | below 12, above 15 | A127 regulator, 14.4 V |
+| Volts (Sub-dials, singles) | 10–16 V | below 12, above 15 | same |
+
+## Design
+
+- Classic Defender/VDO look: matte black face, condensed numerals, ISO-style pictograms, red zones.
+- Colours: night set uses luminous green #4fe36a (matches the Rovers North speedo) with red needles #f2503f.
+  Daylight/unlit set uses off-white #e9eee6 with **off-white needles #f4f1e8** (matches the fuel gauge).
+  Red zones are #c8261b in both sets. The face gradient runs #1e2120 → #0b0c0c.
+- Units: °C and bar.
+- **Layouts kept** (in this order):
+  1. **Three-up**: three 94° scales around a centre disc, with needles pivoting at the true dial centre under
+     the disc. Engine gauge: water temp, oil temp, oil pressure. Turbo gauge: boost, EGT, volts.
+     Layers, bottom to top: base → glow → needles → disc (sheen or flat). **This is the installed layout.**
+  2. **Sub-dials**: 160° main scale plus two large 240° sub-dials. Water gauge: oil temp and oil pressure
+     sub-dials. EGT gauge: boost and volts sub-dials. Hubs are drawn into the needle images.
+  3. **One at a time**: single 240° faces (canvas only, not exported).
+- Centre emblems are drawn from **Alex's own drawings** (`resources/drawings/`):
+  - side view: a potrace trace of `110-side-view.png`, stored in `gen/trace_raw.json`
+  - front view: hand-built vector from `110-front-view-complex.png`, with the snorkel added, solid axle and round diff
+- **Land Rover marks:** the emblems are Alex's own Defender drawings. Alex considers adding the real logo to his own 
+  gauges acceptable personal, non-commercial use, and may add it himself (e.g. as an extra layer above the disc, centred
+  at 0, 0, or in a blank-centre disc). The logo image he supplied is in `resources/reference/`. The Defender body shape is
+  fine: the UK High Court refused
+  JLR's shape trademark.
+- Rejected along the way (don't bring back): generic car icons ("lost all essence of Defender"), "ENGINE"/"TURBO"
+  text labels, strong disc sheen (keep it subtle), concepts B and F, the original layout C, EGT icon options
+  (thermometer plus flame was chosen).
+- Labels must never touch ticks: `G.scale` fits every numeral from its measured ink box with a gap of
+  `LABEL_GAP` = 5 design units, and `gen/runcheck.py` must report every gap ≥ about 4.
+
+## Coordinates and angles (for the Revv app)
+
+- Design space is 400 × 400 units, exported at 360 px (0.9 px per unit). Angles are degrees clockwise from 12 o'clock.
+- `needle_settings.csv`: all positions are measured **from the dial centre** in px, x right and y down
+  (flip y if the app counts upward). Columns cover the needle image, its size, the pivot from the image centre,
+  the pivot from the dial centre, start/end angle, direction, sweep and the value at each end.
+- The needle images in `resources/needles-original/` are what the app is configured with
+  (three-up 11 × 148, sub-dials main 53 × 168, sub 17 × 58). **Keep them pixel-identical**: change only colour
+  (`gen/recolour.py`), never re-render the geometry, or every app setting changes.
+
+## Files
+
+```
+CLAUDE.md                     this file
+README.md, Makefile           install list; make venv / test / check / export / preview
+requirements.txt, .gitignore  (.venv/ and out/ are ignored)
+gen/gauges.py                 SVG generator: G class, scales, icons, SPEC ranges, all layouts, emblems
+gen/trace_raw.json            traced side-view emblem path
+gen/export_lib.py             rsvg rendering helper, face_only() layer stripping
+gen/export.py                 builds green/ and white/ sets (+ --zip)
+gen/recolour.py               recolours a needle PNG, keeping alpha and the dark hub
+gen/clearance.py, runcheck.py label-clearance test (runcheck exits 1 if any gap < MIN_GAP = 4.0)
+gen/composite.py              rebuilds a gauge from exported layers + CSV (verification)
+gen/preview.py                preview sheet of an export folder, needles placed from the CSV
+resources/drawings/           Alex's Defender drawings (his own work)
+resources/photos/             original dash; installed Three-up gauges (Dec 2026)
+resources/needles-original/   reference needle PNGs (red) the app is set up with
+resources/needle_settings.csv needle settings for the app
+resources/previews-history/   design-iteration previews, incl. the latest composite
+resources/history/            early generator version and early export README (superseded, for reference)
+resources/reference/          Land Rover logo image Alex supplied (not used by the generator)
+docs/install-checklist.md     install checklist (to buy, to check, sources)
+docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
+resources/export_README.md    README shipped inside the export zip
+tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
+fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
+canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
+export/defender-gauge-faces.zip  latest delivered export
+```
+
+### Build and check
+
+Install list: see README.md. In short: `brew install librsvg` (rsvg-convert), Python 3, `make venv`
+(numpy, Pillow, opencv into `.venv/`; the Makefile uses it automatically), fonts from `fonts/` into
+`~/Library/Fonts/`. Set up on Alex's Mac on 26 Dec 2026 (also fontconfig).
+
+```
+make test       # unit tests in tests/ (fast)
+make check      # cd gen && runcheck.py: every text element must clear every other marking; exit 1 below 4.0 (~1 min)
+make export     # green/ + white/ + CSV + README + zip in out/
+make preview    # out/preview.png, needles placed from needle_settings.csv
+```
+
+Measured on the Mac (26 Dec 2026): `make check` PASS, smallest gap 4.25 (Three-up engine, "75"); next is the
+Sub-dials EGT "bar" at 4.64.
+
+Git: made a git repo on 26 Dec 2026, to be pushed to Alex's GitHub. Work on branches and open PRs.
+
+The original design/build ran in a Linux sandbox; the canvas boards were published with the claude.ai artifact
+tools and are kept here in `canvas/project/` (replace only the `<svg>` gauges when updating a board).
+The wiring diagram's own generator script was not kept; edit `docs/wiring-diagram.html` directly.
+
+Fonts: the SVGs ask for 'Barlow Condensed', then 'Roboto Condensed', 'Arial Narrow', sans-serif. On the machine
+that made the installed PNGs, neither Barlow nor Roboto Condensed resolved, so the numerals render in
+**Liberation Sans Narrow** (fontconfig's substitute for 'Arial Narrow'). Install `fonts-liberation`
+(Liberation Sans Narrow) to reproduce them. With Barlow Condensed installed the numerals would change, so after
+exporting on a new machine, diff against `export/defender-gauge-faces.zip`, then re-run `runcheck.py`.
+Label fitting measures real rendered text, so it adapts to whatever font is used.
+
+On macOS (checked 26 Dec 2026): real Arial Narrow ships with the OS (`/System/Library/Fonts/Supplemental`), and
+Homebrew's rsvg-convert resolves fonts through CoreText, so `FONTCONFIG_FILE` tricks have no effect and
+'Arial Narrow' always gives real Arial Narrow, even with Liberation installed. Homebrew's `font-liberation`
+cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results against the delivered zip:
+- as-is (Arial Narrow): discs, glow and needles byte-identical; faces differ only in glyph shapes, positions hold.
+- with 'Liberation Sans Narrow' named first in `gauges.FONT` (tested by patching, source not changed):
+  Sub-dials faces within anti-aliasing (max 16/255); Three-up faces have a few labels shifted sub-pixel
+  (max 50/255), because fit_radius measures ink with the local rasterizer.
+
+## Online references
+
+- Revv gauges (vendor, specs, app, sensors): https://revvgauge.com
+  - V1 install manual and 16-pin pinout: https://revvgauge.com/pages/v1-install#analog (specs are in collapsed
+    sections; web fetch misses them, so open the page in a browser or read `/products/<handle>.json`)
+  - Thermocouple Amplifier Kit: https://revvgauge.com/products/revvgauge
+  - Coolant/oil temperature sensor: https://revvgauge.com/products/revvgauge-coolant-temperature-sensor
+  - Oil pressure sensor: https://revvgauge.com/products/revvgauge-oil-pressure-sensor
+  - Boost pressure sensor: https://revvgauge.com/products/revvgauge-boost-pressure-sensor
+- Rovers North (dash VDO gauge kit, normal temperature range): https://www.roversnorth.com
+  - +3 gauge kit instructions: https://www.roversnorth.com/files/Graphics/instructions/RNDSKIT3i.pdf
+- 300Tdi oil pressure switch thread (LandyZone): https://www.landyzone.co.uk/land-rover/oil-pressure-switch.110770
+- EGT probe in the EGR blanking plate (AULRO): https://www.aulro.com/afvb/technical-chatter/88649-does-look-like-right-stuff-egt-2-print.html
+- Design canvas, public: "Defender gauge concepts", https://claude.ai/artifact/FZ9Nkhfnkm5KaYzYbmGRpM
+  (boards: Three-up, Sub-dials, One at a time, Kit, Ranges). Edits replace only the SVGs inside each board.
+- Install checklist (to buy, to check and set up, sources): `docs/install-checklist.md` (claude.ai link in `CLAUDE.local.md`)
+- Wiring diagram: `docs/wiring-diagram.html` (claude.ai link in `CLAUDE.local.md`)
+- Claude chats: "RevvGauge wiring scheme" (wiring, install, volts calibration) and this gauge-face design chat
+
+## Status (26 Dec 2026, updated)
+
+- Everything is installed and fully working: both gauges, all sensors including the Revv EGT kit.
+- Three-up installed. The latest export adds white needles to the daylight set, keeps labels clear of ticks on
+  every scale, strengthens the Three-up dividers, and mirrors the top-left icon/unit to match the top-right.
+  Ticks, red zones, needles and CSV are unchanged from the installed version.
+- Wired and running; the volts channel is calibrated (two-point, see above).
+- Open: optionally re-measure the volts points to two decimals. CAN sharing between gauges is not available from Revv yet. The install checklist may
+  still list items that are done (for example the EGT kit and boost tee, both done).

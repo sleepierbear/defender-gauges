@@ -1,0 +1,13 @@
+layout,gauge,reading,needle_image,needle_w_px,needle_h_px,needle_pivot_from_image_centre,pivot_from_dial_centre,start_angle_deg,end_angle_deg,direction,sweep_deg,value_at_start,value_at_end,unit
+Three-up,engine,Water temp,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",253,347,clockwise,94,60,115,°C
+Three-up,engine,Oil temp,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",13,107,clockwise,94,50,150,°C
+Three-up,engine,Oil pressure,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",227,133,anticlockwise,94,0,6,bar
+Three-up,turbo,Boost,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",253,347,clockwise,94,0,1.5,bar
+Three-up,turbo,EGT,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",13,107,clockwise,94,0,800,°C
+Three-up,turbo,Battery volts,threeup_needle.png,11,148,"0.0, 72.7","0.0, 0.0",227,133,anticlockwise,94,11,17,V
+Sub-dials,water,Water temp,subdials_main_needle.png,53,168,"0.0, 57.4","0.0, 0.0",280,80,clockwise,160,60,115,°C
+Sub-dials,water,Oil temp,subdials_sub_needle.png,17,58,"0.0, 20.5","-70.2, 70.2",240,120,clockwise,240,50,150,°C
+Sub-dials,water,Oil pressure,subdials_sub_needle.png,17,58,"0.0, 20.5","70.2, 70.2",240,120,clockwise,240,0,6,bar
+Sub-dials,egt,EGT,subdials_main_needle.png,53,168,"0.0, 57.4","0.0, 0.0",280,80,clockwise,160,0,800,°C
+Sub-dials,egt,Boost,subdials_sub_needle.png,17,58,"0.0, 20.5","-70.2, 70.2",240,120,clockwise,240,0,1.5,bar
+Sub-dials,egt,Battery volts,subdials_sub_needle.png,17,58,"0.0, 20.5","70.2, 70.2",240,120,clockwise,240,10,16,V

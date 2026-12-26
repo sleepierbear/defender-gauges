@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender Revv gauge wiring</title>
+<meta name="claude:search" content="A full wiring schematic for two Revv 52 mm gauges in a 1997 Defender 110 300Tdi: one engine gauge and one turbo gauge, with power, dash-light and ground feeds, five sensors and a battery-voltage divider. Colour-coded wires on a steel-grey panel, with pinout tables and app scaling settings below. Similar to an aftermarket gauge install sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22272c);--ink:light-dark(#111,#e9ecef);--mut:light-dark(#4a535b,#a7b0b8);--line:light-dark(#b7c0c8,#39424a);--acc:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-bottom:12px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<style>
+header p{max-width:70ch;color:var(--mut);margin:12px 0 22px}
+.board{background:#fbfbf8;border-radius:14px;padding:14px;border:1px solid var(--line)}
+.board svg{display:block;width:100%;min-width:980px;height:auto;font-family:Inter,sans-serif}
+.t,.row,.st,.small,.term,.muted{fill:#1b1b1b}
+.gt{font:600 16px "Inter Tight",Inter,sans-serif;fill:#111}
+.row{font-size:13.5px}.st{font-size:14px;font-weight:600}.small{font-size:13px;fill:#3b444c}
+.term{font-size:12px;font-weight:600;fill:#4a535b}.muted{font-size:12.5px;fill:#7a838b}
+.flag{font:600 12.5px Inter,sans-serif;fill:#111}
+.zone{font:600 14px "Inter Tight",sans-serif;fill:#59626a}
+.gbox{fill:#e9edf0;stroke:#59626a;stroke-width:1.5}
+.sbox{fill:#fff;stroke:#59626a;stroke-width:1.2}.src{fill:#fff4f3;stroke:#c0392b;stroke-width:1.2}
+.pin{fill:#fff;stroke:#111;stroke-width:1.5}.dot{fill:#111}.res{fill:#fff;stroke:#111;stroke-width:1.5}
+.wl{font-size:12.5px;fill:#3b444c}.tiny{font-size:11.5px;fill:#59626a}
+.cav{fill:#fff;stroke:#111;stroke-width:1.5}.cavx{fill:#eef0f2;stroke:#aab2b9;stroke-width:1;stroke-dasharray:3 2}
+.cn{font:600 12px Inter,sans-serif;fill:#111}.cnx{font-size:11.5px;fill:#9aa3ab}
+.body{fill:#2b2f33;stroke:#111}.sg{fill:#fff;stroke:#111;stroke-width:2}
+.hint{font-size:13px;color:var(--mut);margin:8px 2px 0}
+</style>
+<header>
+<h1>Two Revv gauges, one harness plan</h1>
+<p>Engine gauge reads water temp, oil temp and oil pressure. Turbo gauge reads boost, EGT and battery volts. Both share one fused ignition feed, the dash-light feed and a chassis ground; each gauge has its own sensor ground bus.</p>
+</header>
+<div class="board scroll">
+<svg viewBox="0 0 1440 1200" role="img" aria-label="Wiring schematic for the engine and turbo Revv gauges">
+<text x="770" y="30" class="zone" text-anchor="middle">Behind the dash</text>
+<text x="1220" y="30" class="zone" text-anchor="middle">Engine bay</text>
+<line x1="990" y1="44" x2="990" y2="1185" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>
+<text x="998" y="58" class="small" text-anchor="start">Firewall</text>
+<text x="600" y="70" class="gt" text-anchor="start">Left gauge · engine</text>
+<rect x="596" y="128" width="108" height="360" rx="10" class="body"/>
+<rect x="605" y="139" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="159" class="cn" text-anchor="middle">9</text>
+<rect x="665" y="139" width="30" height="30" rx="3" class="cav"/>
+<text x="680" y="159" class="cn" text-anchor="middle">1</text>
+<rect x="605" y="183" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="203" class="cnx" text-anchor="middle">10</text>
+<rect x="665" y="183" width="30" height="30" rx="3" class="cav"/>
+<text x="680" y="203" class="cn" text-anchor="middle">2</text>
+<rect x="605" y="227" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="247" class="cnx" text-anchor="middle">11</text>
+<rect x="665" y="227" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="247" class="cnx" text-anchor="middle">3</text>
+<rect x="605" y="271" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="291" class="cnx" text-anchor="middle">12</text>
+<rect x="665" y="271" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="291" class="cnx" text-anchor="middle">4</text>
+<rect x="605" y="315" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="335" class="cn" text-anchor="middle">13</text>
+<rect x="665" y="315" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="335" class="cnx" text-anchor="middle">5</text>
+<rect x="605" y="359" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="379" class="cn" text-anchor="middle">14</text>
+<rect x="665" y="359" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="379" class="cnx" text-anchor="middle">6</text>
+<rect x="605" y="403" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="423" class="cn" text-anchor="middle">15</text>
+<rect x="665" y="403" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="423" class="cnx" text-anchor="middle">7</text>
+<rect x="605" y="447" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="467" class="cn" text-anchor="middle">16</text>
+<rect x="665" y="447" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="467" class="cnx" text-anchor="middle">8</text>
+<path d="M 605 462 L 581 462 A 6 6 0 0 0 569 462 L 554 462 A 6 6 0 0 0 542 462 L 456 462 A 6 6 0 0 0 444 462 L 420 462" fill="none" stroke="#bbb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 605 462 L 581 462 A 6 6 0 0 0 569 462 L 554 462 A 6 6 0 0 0 542 462 L 456 462 A 6 6 0 0 0 444 462 L 420 462" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="420" cy="462" r="4.5" class="dot"/>
+<text x="508" y="454" class="wl" text-anchor="start">16 LIGHT</text>
+<line x1="605" y1="330" x2="450" y2="330" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+<circle cx="450" cy="330" r="4.5" class="dot"/>
+<text x="508" y="322" class="wl" text-anchor="start">13 VIN</text>
+<line x1="605" y1="374" x2="520" y2="374" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="548" cy="374" r="4.5" class="dot"/>
+<line x1="520" y1="374" x2="520" y2="384" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="508" y1="384" x2="532" y2="384" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="512" y1="389" x2="528" y2="389" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="516" y1="394" x2="524" y2="394" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="520" y="410" class="tiny" text-anchor="middle">chassis</text>
+<path d="M 548 374 L 548 532 L 1300 532" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="550" class="wl" text-anchor="start">14 GND · sensor leg, through the firewall to the sensor ground bus</text>
+<path d="M 605 418 L 575 418 L 575 502 L 1060 502" fill="none" stroke="#f08c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="502" r="4.5" class="dot"/>
+<text x="736" y="494" class="wl" text-anchor="start">15 +5V</text>
+<text x="575" y="410" class="wl" text-anchor="end">15</text>
+<path d="M 605 154 L 585 154 L 585 112 L 840 112 L 840 370 L 968 370" fill="none" stroke="#2b9348" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="370" r="4.5" class="dot"/>
+<line x1="968" y1="370" x2="1060" y2="370" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+<text x="620" y="106" class="wl" text-anchor="start">9 AIN1</text>
+<path d="M 695 154 L 800 154 L 800 414 L 968 414" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="414" r="4.5" class="dot"/>
+<line x1="968" y1="414" x2="1060" y2="414" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+<text x="712" y="146" class="wl" text-anchor="start">1 AIN2</text>
+<path d="M 695 198 L 760 198 L 760 458 L 968 458" fill="none" stroke="#8d99ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="458" r="4.5" class="dot"/>
+<line x1="968" y1="458" x2="1060" y2="458" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+<text x="712" y="190" class="wl" text-anchor="start">2 AIN3</text>
+<rect x="1060" y="354" width="190" height="32" rx="8" class="sbox"/>
+<text x="1155.0" y="375.0" class="st" text-anchor="middle">Water temp</text>
+<text x="1068" y="374" class="term" text-anchor="start">NTC+</text>
+<text x="1242" y="374" class="term" text-anchor="end">GND</text>
+<line x1="1250" y1="370" x2="1300" y2="370" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<rect x="1060" y="398" width="190" height="32" rx="8" class="sbox"/>
+<text x="1155.0" y="419.0" class="st" text-anchor="middle">Oil temp</text>
+<text x="1068" y="418" class="term" text-anchor="start">NTC+</text>
+<text x="1242" y="418" class="term" text-anchor="end">GND</text>
+<line x1="1250" y1="414" x2="1300" y2="414" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<rect x="1060" y="442" width="190" height="76" rx="8" class="sbox"/>
+<text x="1155.0" y="485.0" class="st" text-anchor="middle">Oil pressure</text>
+<text x="1068" y="462" class="term" text-anchor="start">OUT</text>
+<text x="1068" y="506" class="term" text-anchor="start">+5V</text>
+<text x="1242" y="484" class="term" text-anchor="end">GND</text>
+<line x1="1250" y1="480" x2="1300" y2="480" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<line x1="1300" y1="370" x2="1300" y2="532" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1300" cy="414" r="4.5" class="dot"/>
+<circle cx="1300" cy="480" r="4.5" class="dot"/>
+<text x="1308" y="410" class="small" text-anchor="start">Engine</text>
+<text x="1308" y="426" class="small" text-anchor="start">sensor</text>
+<text x="1308" y="442" class="small" text-anchor="start">ground bus</text>
+<text x="600" y="600" class="gt" text-anchor="start">Right gauge · turbo</text>
+<rect x="596" y="658" width="108" height="360" rx="10" class="body"/>
+<rect x="605" y="669" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="689" class="cn" text-anchor="middle">9</text>
+<rect x="665" y="669" width="30" height="30" rx="3" class="cav"/>
+<text x="680" y="689" class="cn" text-anchor="middle">1</text>
+<rect x="605" y="713" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="733" class="cnx" text-anchor="middle">10</text>
+<rect x="665" y="713" width="30" height="30" rx="3" class="cav"/>
+<text x="680" y="733" class="cn" text-anchor="middle">2</text>
+<rect x="605" y="757" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="777" class="cnx" text-anchor="middle">11</text>
+<rect x="665" y="757" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="777" class="cnx" text-anchor="middle">3</text>
+<rect x="605" y="801" width="30" height="30" rx="3" class="cavx"/>
+<text x="620" y="821" class="cnx" text-anchor="middle">12</text>
+<rect x="665" y="801" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="821" class="cnx" text-anchor="middle">4</text>
+<rect x="605" y="845" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="865" class="cn" text-anchor="middle">13</text>
+<rect x="665" y="845" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="865" class="cnx" text-anchor="middle">5</text>
+<rect x="605" y="889" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="909" class="cn" text-anchor="middle">14</text>
+<rect x="665" y="889" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="909" class="cnx" text-anchor="middle">6</text>
+<rect x="605" y="933" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="953" class="cn" text-anchor="middle">15</text>
+<rect x="665" y="933" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="953" class="cnx" text-anchor="middle">7</text>
+<rect x="605" y="977" width="30" height="30" rx="3" class="cav"/>
+<text x="620" y="997" class="cn" text-anchor="middle">16</text>
+<rect x="665" y="977" width="30" height="30" rx="3" class="cavx"/>
+<text x="680" y="997" class="cnx" text-anchor="middle">8</text>
+<path d="M 605 992 L 581 992 A 6 6 0 0 0 569 992 L 554 992 A 6 6 0 0 0 542 992 L 420 992" fill="none" stroke="#bbb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 605 992 L 581 992 A 6 6 0 0 0 569 992 L 554 992 A 6 6 0 0 0 542 992 L 420 992" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="420" cy="992" r="4.5" class="dot"/>
+<text x="508" y="984" class="wl" text-anchor="start">16 LIGHT</text>
+<line x1="605" y1="860" x2="450" y2="860" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+<circle cx="450" cy="860" r="4.5" class="dot"/>
+<text x="508" y="852" class="wl" text-anchor="start">13 VIN</text>
+<line x1="605" y1="904" x2="520" y2="904" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="548" cy="904" r="4.5" class="dot"/>
+<line x1="520" y1="904" x2="520" y2="914" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="508" y1="914" x2="532" y2="914" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="512" y1="919" x2="528" y2="919" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="516" y1="924" x2="524" y2="924" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="520" y="940" class="tiny" text-anchor="middle">chassis</text>
+<path d="M 548 904 L 548 1150 L 1430 1150" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="1168" class="wl" text-anchor="start">14 GND · sensor leg, through the firewall to the sensor ground bus</text>
+<path d="M 605 948 L 575 948 L 575 1032 L 1060 1032" fill="none" stroke="#f08c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="1032" r="4.5" class="dot"/>
+<text x="736" y="1024" class="wl" text-anchor="start">15 +5V</text>
+<text x="575" y="940" class="wl" text-anchor="end">15</text>
+<line x1="605" y1="684" x2="520" y2="684" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+<circle cx="520" cy="684" r="4.5" class="dot"/>
+<text x="530" y="676" class="wl" text-anchor="start">9 AIN1</text>
+<line x1="520" y1="684" x2="500" y2="684" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+<rect x="470" y="678" width="30" height="12" rx="2" class="res"/>
+<line x1="470" y1="684" x2="450" y2="684" stroke="#d62828" stroke-width="2" stroke-linecap="round"/>
+<circle cx="450" cy="684" r="4.5" class="dot"/>
+<text x="485" y="672" class="term" text-anchor="middle">R1 2.2 kΩ</text>
+<line x1="520" y1="684" x2="520" y2="692" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+<rect x="514" y="692" width="12" height="24" rx="2" class="res"/>
+<text x="530" y="708" class="term" text-anchor="start">R2 1.0 kΩ</text>
+<path d="M 520 716 L 520 730 L 500 730 L 500 854 A 6 6 0 0 0 500 866 L 500 986 A 6 6 0 0 0 500 998 L 500 1150 L 548 1150" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="548" cy="1150" r="4.5" class="dot"/>
+<path d="M 695 684 L 800 684 L 800 944 L 1275 944" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="944" r="4.5" class="dot"/>
+<text x="712" y="676" class="wl" text-anchor="start">1 AIN2</text>
+<path d="M 695 728 L 760 728 L 760 988 L 968 988" fill="none" stroke="#8d99ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="988" r="4.5" class="dot"/>
+<line x1="968" y1="988" x2="1060" y2="988" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+<text x="712" y="720" class="wl" text-anchor="start">2 AIN3</text>
+<circle cx="1020" cy="1032" r="4.5" class="dot"/>
+<path d="M 1020 1032 L 1020 1062 L 1262 1062 L 1262 1032 L 1275 1032" fill="none" stroke="#f08c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1060" y="972" width="190" height="76" rx="8" class="sbox"/>
+<text x="1145" y="1015" class="st" text-anchor="middle">Boost sensor</text>
+<text x="1068" y="992" class="term" text-anchor="start">OUT</text>
+<text x="1068" y="1036" class="term" text-anchor="start">+5V</text>
+<text x="1210" y="1042" class="term" text-anchor="middle">GND</text>
+<path d="M 1210 1048 L 1210 1056 A 6 6 0 0 0 1210 1068 L 1210 1150" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1210" cy="1150" r="4.5" class="dot"/>
+<rect x="1275" y="928" width="140" height="120" rx="8" class="sbox"/>
+<text x="1345.0" y="987" class="st" text-anchor="middle">EGT amp</text>
+<text x="1283" y="948" class="term" text-anchor="start">OUT</text>
+<text x="1283" y="1036" class="term" text-anchor="start">+5V</text>
+<text x="1407" y="1008" class="term" text-anchor="end">GND</text>
+<line x1="1415" y1="1004" x2="1430" y2="1004" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<line x1="1430" y1="1004" x2="1430" y2="1150" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<text x="1268" y="1142" class="small" text-anchor="start">Turbo sensor ground bus</text>
+<line x1="1320" y1="1048" x2="1320" y2="1088" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+<line x1="1370" y1="1048" x2="1370" y2="1088" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+<text x="1314" y="1072" class="term" text-anchor="end">K+</text>
+<text x="1376" y="1072" class="term" text-anchor="start">K−</text>
+<rect x="1275" y="1088" width="140" height="40" rx="8" class="sbox"/>
+<text x="1345" y="1105" class="st" text-anchor="middle">K-type probe</text>
+<text x="1345" y="1121" class="small" text-anchor="middle">in the manifold</text>
+<line x1="450" y1="124" x2="450" y2="860" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+<circle cx="450" cy="124" r="4.5" class="dot"/>
+<path d="M 420 328 L 420 992" fill="none" stroke="#bbb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 420 328 L 420 992" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="420" cy="328" r="4.5" class="dot"/>
+<text x="40" y="84" class="gt" text-anchor="start">Ignition 12 V</text>
+<rect x="40" y="98" width="210" height="56" rx="8" class="src"/>
+<text x="52" y="122" class="st" text-anchor="start">Painless fuse box</text>
+<text x="52" y="142" class="small" text-anchor="start">ignition-switched circuit</text>
+<line x1="250" y1="124" x2="450" y2="124" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+<text x="40" y="288" class="gt" text-anchor="start">Dash lights</text>
+<rect x="40" y="302" width="210" height="56" rx="8" class="src"/>
+<text x="52" y="326" class="st" text-anchor="start">Dash-light feed</text>
+<text x="52" y="346" class="small" text-anchor="start">same as Carling backlights</text>
+<path d="M 250 328 L 420 328" fill="none" stroke="#bbb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 250 328 L 420 328" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="40" y="432" class="gt" text-anchor="start">Same connector in Revv's photo</text>
+<rect x="41" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="56" y="471" class="cn" text-anchor="middle">16</text>
+<rect x="41" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="56" y="509" class="cn" text-anchor="middle">8</text>
+<rect x="79" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="94" y="471" class="cn" text-anchor="middle">15</text>
+<rect x="79" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="94" y="509" class="cn" text-anchor="middle">7</text>
+<rect x="117" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="132" y="471" class="cn" text-anchor="middle">14</text>
+<rect x="117" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="132" y="509" class="cn" text-anchor="middle">6</text>
+<rect x="155" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="170" y="471" class="cn" text-anchor="middle">13</text>
+<rect x="155" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="170" y="509" class="cn" text-anchor="middle">5</text>
+<rect x="193" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="208" y="471" class="cn" text-anchor="middle">12</text>
+<rect x="193" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="208" y="509" class="cn" text-anchor="middle">4</text>
+<rect x="231" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="246" y="471" class="cn" text-anchor="middle">11</text>
+<rect x="231" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="246" y="509" class="cn" text-anchor="middle">3</text>
+<rect x="269" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="284" y="471" class="cn" text-anchor="middle">10</text>
+<rect x="269" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="284" y="509" class="cn" text-anchor="middle">2</text>
+<rect x="307" y="451" width="30" height="30" rx="3" class="cav"/>
+<text x="322" y="471" class="cn" text-anchor="middle">9</text>
+<rect x="307" y="489" width="30" height="30" rx="3" class="cav"/>
+<text x="322" y="509" class="cn" text-anchor="middle">1</text>
+<text x="40" y="546" class="small" text-anchor="start">The gauges above are drawn as you see</text>
+<text x="40" y="564" class="small" text-anchor="start">the back of the gauge: AIN1 (9) top left,</text>
+<text x="40" y="582" class="small" text-anchor="start">AIN2 (1) top right, LHT (16) bottom left,</text>
+<text x="40" y="600" class="small" text-anchor="start">CANH (8) bottom right. Check the numbers</text>
+<text x="40" y="618" class="small" text-anchor="start">on the housing before inserting terminals.</text>
+<text x="40" y="700" class="gt" text-anchor="start">Key</text>
+<line x1="40" y1="728" x2="90" y2="728" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="732" class="small" text-anchor="start">VIN, 12 V</text>
+<line x1="40" y1="754" x2="90" y2="754" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="758" class="small" text-anchor="start">GND</text>
+<line x1="40" y1="780" x2="90" y2="780" stroke="#f08c00" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="784" class="small" text-anchor="start">+5 V</text>
+<line x1="40" y1="806" x2="90" y2="806" stroke="#2b9348" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="810" class="small" text-anchor="start">AIN1, and sensor-loom signal</text>
+<line x1="40" y1="832" x2="90" y2="832" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="836" class="small" text-anchor="start">AIN2</text>
+<line x1="40" y1="858" x2="90" y2="858" stroke="#8d99ae" stroke-width="4" stroke-linecap="round"/>
+<text x="102" y="862" class="small" text-anchor="start">AIN3</text>
+<line x1="40" y1="884" x2="90" y2="884" stroke="#bbb" stroke-width="4" stroke-linecap="round"/>
+<line x1="40" y1="884" x2="90" y2="884" stroke="#f4f4f4" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="102" y="888" class="small" text-anchor="start">LIGHT, white/grey</text>
+<line x1="40" y1="910" x2="90" y2="910" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+<text x="102" y="914" class="small" text-anchor="start">Thermocouple K+ / K−</text>
+<circle cx="65" cy="936" r="4.5" class="dot"/>
+<text x="102" y="940" class="small" text-anchor="start">Splice or junction</text>
+<path d="M 40 962 L 59 962 A 6 6 0 0 1 71 962 L 90 962" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="65" y1="952" x2="65" y2="972" stroke="#8d99ae" stroke-width="2.5" stroke-linecap="round"/>
+<text x="102" y="966" class="small" text-anchor="start">Hop: wires cross, not joined</text>
+<line x1="65" y1="982" x2="65" y2="992" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="53" y1="992" x2="77" y2="992" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="57" y1="997" x2="73" y2="997" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="61" y1="1002" x2="69" y2="1002" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="102" y="998" class="small" text-anchor="start">Chassis ground behind the dash</text>
+</svg>
+</div>
+<p class="hint">Each connector is drawn as you see it on the back of the gauge: AIN1 (pin 9) top left, AIN2 (pin 1) top right, LHT (pin 16) bottom left, CANH (pin 8) bottom right. Pin numbers are Revv's 16-pin Molex numbering.</p>
+
+<style>
+section{margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--panel);border-radius:12px;padding:18px 20px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+.warn{border-left:4px solid var(--acc);border-radius:0;padding-left:14px}
+</style>
+<section>
+<h2>Pin by pin</h2>
+<div class="grid">
+<div class="card"><h3>Left gauge · engine</h3>
+<table class="stack"><thead><tr><th>Pin</th><th>Loom wire</th><th>Goes to</th></tr></thead><tbody>
+<tr><td>13 VIN</td><td>Red</td><td>Fused ignition 12 V</td></tr>
+<tr><td>14 GND</td><td>Black, splits in two</td><td>Leg 1 to chassis; leg 2 is the sensor ground bus</td></tr>
+<tr><td>15 +5V</td><td>Orange</td><td>Oil pressure sensor orange</td></tr>
+<tr><td>16 LIGHT</td><td>White/grey</td><td>Dash-light feed</td></tr>
+<tr><td>9 AIN1</td><td>Green</td><td>Water temp sensor green (NTC+)</td></tr>
+<tr><td>1 AIN2</td><td>Brown</td><td>Oil temp sensor green (NTC+)</td></tr>
+<tr><td>2 AIN3</td><td>Grey</td><td>Oil pressure sensor green (OUT)</td></tr>
+</tbody></table></div>
+<div class="card"><h3>Right gauge · turbo</h3>
+<table class="stack"><thead><tr><th>Pin</th><th>Loom wire</th><th>Goes to</th></tr></thead><tbody>
+<tr><td>13 VIN</td><td>Red</td><td>Fused ignition 12 V</td></tr>
+<tr><td>14 GND</td><td>Black, splits in two</td><td>Leg 1 to chassis; leg 2 is the sensor ground bus</td></tr>
+<tr><td>15 +5V</td><td>Orange</td><td>Boost sensor orange and EGT amp +5V</td></tr>
+<tr><td>16 LIGHT</td><td>White/grey</td><td>Dash-light feed</td></tr>
+<tr><td>9 AIN1</td><td>Green</td><td>Divider tap: R1 2.2 kΩ to 12 V, R2 1.0 kΩ to sensor ground</td></tr>
+<tr><td>1 AIN2</td><td>Brown</td><td>EGT amp OUT</td></tr>
+<tr><td>2 AIN3</td><td>Grey</td><td>Boost sensor green (OUT)</td></tr>
+</tbody></table></div>
+</div>
+<p class="hint">Leave empty on both gauges: 3, 4, 10 (AIN5, AIN6, AIN4), 5–8 (CAN) and 11–12 (outputs).</p>
+</section>
+
+<section>
+<h2>App channel settings</h2>
+<div class="card scroll">
+<table><thead><tr><th>Reading</th><th>Gauge / input</th><th>Type</th><th>Scaling</th></tr></thead><tbody>
+<tr><td>Water temp</td><td>Engine · AIN1</td><td>NTC</td><td>Revv sensor resistance–temperature curve</td></tr>
+<tr><td>Oil temp</td><td>Engine · AIN2</td><td>NTC</td><td>Revv sensor resistance–temperature curve</td></tr>
+<tr><td>Oil pressure</td><td>Engine · AIN3</td><td>Linear</td><td>0.5 V = 0 bar · 4.5 V = 10.34 bar (150 psi)</td></tr>
+<tr><td>Boost</td><td>Turbo · AIN3</td><td>Linear</td><td>0.5 V = −1 bar · 4.5 V = 3 bar; zero it engine off</td></tr>
+<tr><td>EGT</td><td>Turbo · AIN2</td><td>Linear</td><td>0 V = 0 °C · 5 V = 1000 °C</td></tr>
+<tr><td>Volts</td><td>Turbo · AIN1</td><td>Linear</td><td>0 V = −1.6 V · 5 V = 16.0 V (two-point, from measurements below)</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Build notes</h2>
+<div class="grid">
+<div class="card"><ul>
+<li><b>Power.</b> One ignition-switched Painless circuit feeds both pin 13s and the top of R1. Not the spare permanent feed. Revv publishes no current draw: measure it at first power-up and fuse to suit.</li>
+<li><b>Grounds.</b> Each pin 14 lead splits. One leg goes to a chassis point behind the dash. The other is that gauge's sensor bus: every sensor black/NTC− wire, the EGT amp GND and R2 return there, never to the engine or chassis.</li>
+<li><b>Splices.</b> Sensor looms end in loose wires. Join each to a pre-crimped standard-loom wire (the dots on the board). On the turbo gauge the boost and amp +5V wires join the single pin 15 lead.</li>
+<li><b>Firewall.</b> Only the AIN wires, one +5V and the sensor ground legs need to pass through.</li>
+</ul></div>
+<div class="card"><ul>
+<li><b>Divider.</b> R1 joins the same red ignition feed as the turbo gauge's pin 13; mount both resistors behind the dash. R1 must be on the 12 V side and R2's far end on the turbo sensor ground. ¼ W resistors are enough: about 4 mA and 41 mW in R1 running.</li>
+<li><b>Divider check.</b> Gauge unplugged, ignition on: pin 9 to sensor ground should read about 0.31 × battery (measured 3.8 V at 12.5 V). About battery voltage means R2 has no ground; about 0.69 × battery means R1 and R2 are swapped.</li>
+<li><b>Calibrate volts.</b> The gauge's analog inputs pull up to 5 V through about 3.2 kΩ: pin 9 rose from 3.8 V unplugged to 4.0 V plugged in, on linear mode. That adds an offset, so set both ends of the channel from two measured points. Measured: 12.5 V battery → 4.0 V on pin 9 (engine off), 13.91 V → 4.4 V (running), giving 0 V = −1.6 V and 5 V = 16.0 V. Checked: gauge read 13.9 V running and about 12.7 V just after shutdown.</li>
+<li><b>Volts range limit.</b> The input reaches 5 V at about 16 V battery, the top of the dial. To read higher, change R2 to 820 Ω and redo the two points. For better accuracy, re-measure pin 9 to two decimal places.</li>
+<li><b>EGT.</b> Probe wires go straight to the amp with K+ and K− the right way round. Mount the amp away from exhaust heat. Revv lists the kit as shipping early to mid January.</li>
+<li class="warn"><b>Never</b> connect the thermocouple directly to a gauge pin, and never put external voltage on pin 15.</li>
+</ul></div>
+</div>
+<p class="hint">Sources: Revv V1 install manual and 16-pin pinout (revvgauge.com/pages/v1-install), Revv sensor and amplifier product pages.</p>
+</section>
+</main>
+</body>
+</html>

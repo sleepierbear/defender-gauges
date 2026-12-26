@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>300Tdi ranges and red zones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4fe36a}a:hover{color:#8af09b}
+</style>
+</helmet>
+<div style="width: 1200px; height: 980px; box-sizing: border-box; padding: 56px; background: #121312; color: #ecebe4; font-family:Barlow,system-ui,sans-serif; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 3px; color: #4fe36a">300TDI</p>
+<h1 style="margin: 0; font-family:'Barlow Condensed',sans-serif; font-weight: 600; font-size: 48px; line-height: 1.05">Ranges and red zones</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #b4b4ac">What every face on this canvas uses. Factory numbers come from the Land Rover 300Tdi workshop manuals; the rest are marked as margins.</p>
+</header><table style="width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.45">
+<thead><tr><th scope="col" style="text-align: left; padding: 0 18px 12px; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: #4fe36a">READING</th><th scope="col" style="text-align: left; padding: 0 18px 12px; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: #4fe36a">SCALE</th><th scope="col" style="text-align: left; padding: 0 18px 12px; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: #4fe36a">RED ZONE</th><th scope="col" style="text-align: left; padding: 0 18px 12px; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: #4fe36a">BASIS</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Water temp</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">60–115 °C on every face, for finer steps in the normal band</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Above 105 °C</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Thermostat opens at 88 °C (manual); expansion cap ≈ 1 bar. Rovers North gives 92–98 °C (198–208 °F) as normal running on its kit. 105 °C is my margin, not a factory number.</td></tr><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Oil temp</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">50–150 °C</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Above 130 °C</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">No factory figure found. 130 °C is a conservative margin; adjust after logging a few hot runs.</td></tr><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Oil pressure</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">0–6 bar</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Below 0.5 bar</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Factory: 1.7–3.8 bar warm, at normal operating speeds. Hot idle is not covered by the spec and can read lower.</td></tr><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Boost</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">0–1.5 bar (gauge, not absolute)</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Above 1.1 bar</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Factory max 0.93–1.07 bar, measured at the wastegate actuator T-piece. A manifold tap reads slightly lower.</td></tr><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Exhaust gas temp</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">0–800 °C</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Above 720 °C</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Widely quoted pre-turbo limit for Tdi engines; a stock 300Tdi has been logged near 620 °C on a long climb. Your probe sits in the EGR blanking plate, before the turbo. The line assumes its tip reaches past the EGR pocket into the gas stream; tucked in the pocket it reads low and slow.</td></tr><tr><th scope="row" style="text-align: left; font-family:'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Battery volts</th><td style="padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">10–16 V<br>11–17 V on check-reading faces</td><td style="color: #ff6a5c; font-weight: 600; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">Below 12 V, above 15 V</td><td style="color: #b4b4ac; padding: 16px 18px; border-top: 1px solid #2b2c2b; vertical-align: top">A127 alternator regulator is set to 14.4 V. Running outside 12–15 V points to a charging fault.</td></tr></tbody>
+</table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lum": {"editor": "color", "default": "#4fe36a", "options": ["#4fe36a", "#ffb43a", "#e9eee6"], "section": "Look"}, "needle": {"editor": "color", "default": "#f2503f", "options": ["#f2503f", "#ff7a1a", "#f4f1e8"], "section": "Look"}, "$preview": {"width": 1200, "height": 980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { lum: this.props.lum ?? '#4fe36a', needle: this.props.needle ?? '#f2503f' };
+  }
+}
+</script>
+</body>
+</html>

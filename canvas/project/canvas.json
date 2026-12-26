@@ -1,0 +1,66 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T15:00:00Z"
+ },
+ "title": "Defender gauge concepts",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 860,
+   "title": "Three-up"
+  },
+  "ConceptC2.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 860,
+   "title": "Sub-dials"
+  },
+  "ConceptD.dc.html": {
+   "x": 2560,
+   "y": 0,
+   "w": 1200,
+   "h": 980,
+   "title": "One at a time"
+  },
+  "Kit.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1200,
+   "h": 980,
+   "title": "Kit · colours, type, layers"
+  },
+  "Ranges.dc.html": {
+   "x": 1280,
+   "y": 1100,
+   "w": 1200,
+   "h": 980,
+   "title": "300Tdi ranges and red zones"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ConceptC2.dc.html",
+  "ConceptD.dc.html",
+  "Kit.dc.html",
+  "Ranges.dc.html"
+ ],
+ "notes": {
+  "t": {
+   "x": 0,
+   "y": -300,
+   "text": "Defender 110 auxiliary gauges",
+   "kind": "title1",
+   "maxW": 3760
+  }
+ },
+ "designSystems": []
+}
