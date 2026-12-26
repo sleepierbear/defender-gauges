@@ -114,7 +114,7 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
   - front view: hand-built vector from `110-front-view-complex.png`, with the snorkel added, solid axle and round diff
 - **Land Rover marks:** the emblems are Alex's own Defender drawings. Alex considers adding the real logo to his own 
   gauges acceptable personal, non-commercial use, and may add it himself (e.g. as an extra layer above the disc, centred
-  at 0, 0, or in a blank-centre disc). The logo image he supplied is in `resources/reference/`. The Defender body shape is
+  at 0, 0, or in a blank-centre disc). Alex deleted the logo image he had supplied (26 Dec 2026); it is no longer in the project (it remains in the first git commit). The Defender body shape is
   fine: the UK High Court refused
   JLR's shape trademark.
 - Rejected along the way (don't bring back): generic car icons ("lost all essence of Defender"), "ENGINE"/"TURBO"
@@ -131,7 +131,8 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
   display_max, unit, needle_pivot_x, needle_pivot_y (fractions of the image from its top left). Sweep, image
   size and px pivot columns were dropped: the app doesn't take them. `docs/revv-app-setup.md` is the human
   how-to with the same values; it ships in the zip as HOW-TO.md. `tests/test_needle_settings.py` checks the CSV
-  against the generator geometry, `gauges.SPEC` and the reference needles. Alex confirmed the app conventions:
+  against the generator geometry, `gauges.SPEC` and the reference needles. The old px pivot columns
+  (`needle_pivot_from_image_centre`) were wrong for the app (Alex): it takes Needle Pivot X/Y fractions. Alex confirmed the app conventions:
   angles clockwise from 12 o'clock, Display range = value at start/end angle, Needle X/Y Offset 0, Range = sensor
   calibration.
 - The needle images in `resources/needles-original/` are what the app is configured with
@@ -151,6 +152,7 @@ gen/export.py                 builds green/ and white/ sets (+ --zip)
 gen/recolour.py               recolours a needle PNG, keeping alpha and the dark hub
 gen/clearance.py, runcheck.py label-clearance test (runcheck exits 1 if any gap < MIN_GAP = 4.0)
 gen/composite.py              rebuilds a gauge from exported layers + CSV (verification)
+gen/volts_cal.py              battery volts two-point calibration: Range min/max from two readings (make volts-cal)
 gen/preview.py                preview sheet of an export folder, needles placed from the CSV
 resources/drawings/           Alex's Defender drawings (his own work)
 resources/photos/             original dash; installed Three-up gauges (Dec 2026)
@@ -158,12 +160,13 @@ resources/needles-original/   reference needle PNGs (red) the app is set up with
 resources/needle_settings.csv needle settings for the app
 resources/previews-history/   design-iteration previews, incl. the latest composite
 resources/history/            early generator version and early export README (superseded, for reference)
-resources/reference/          Land Rover logo image Alex supplied (not used by the generator)
-docs/revv-app-setup.md        Revv app how-to: meters, images, sensors, needle settings per layout (Alex's draft, filled in)
+docs/revv-app-setup.md        Revv app how-to: meters, images (incl. dark mode glow), sensors, battery voltage calibration, needles
 docs/install-checklist.md     install checklist (to buy, to check, sources)
 docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
 resources/export_README.md    README shipped inside the export zip
 tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
+tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC and reference needles
+tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
 export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow)

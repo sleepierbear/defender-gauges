@@ -41,6 +41,7 @@ make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv
 make check      # label clearance: exits 1 if any label is < 4 design units from another marking (~1 min)
 make export     # out/: green/ + white/ + CSV + README + zip
 make preview    # export, then out/preview.png with needles placed from the CSV
+make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4   # battery volts Range from two readings (see the how-to)
 ```
 
 `make check` prints the five smallest gaps per face, then PASS or FAIL. Use

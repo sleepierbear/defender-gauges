@@ -66,12 +66,16 @@ Light mode is the default config; toggle the moon icon to switch to the dark-mod
 light mode and `green/` in dark mode. Both folders have the same file names, sizes and positions.
 
 ## 3-Up / Thirds
-1. Upload the white and green bases (`threeup_<gauge>_base.png`). In light mode set "Show Image" on for the white
-   one and off for the green; in dark mode, the reverse. Set both to "Flatten onto background".
-2. Upload the two centre discs (`threeup_<gauge>_disc_sheen.png` or `_disc_flat.png`). Same "Show Image" setup as
-   the bases, but set "Flatten onto background" to **No**, so the disc sits above the needles and hides their roots.
-3. Optional: `threeup_glow.png` (216 × 216, centred) for a green glow around the disc in dark mode. It sits under
-   the needles: set "Flatten onto background".
+Layers from the bottom: base, glow (dark mode only), the needles, then the centre disc on top.
+
+1. **Base.** Upload the white and green bases (`threeup_<gauge>_base.png`). In light mode set "Show Image" on for
+   the white one and off for the green; in dark mode, the reverse. Set both to "Flatten onto background".
+2. **Dark mode glow.** Upload `green/threeup_glow.png` (216 × 216, centred: offset 0, 0). It's the green light
+   spilling out from under the disc, and the same file serves both gauges. Set "Show Image" on in dark mode and
+   off in light mode, and set "Flatten onto background", so it sits on the base, under the needles.
+3. **Centre disc.** Upload the two discs (`threeup_<gauge>_disc_sheen.png` or `_disc_flat.png`), 126 × 126,
+   centred. Same "Show Image" setup as the bases, but set "Flatten onto background" to **No**, so the disc sits
+   above the needles and hides their roots.
 
 ## Sub-dials
 Upload the white and green faces (`subdials_<gauge>_face.png`). In light mode set "Show Image" on for the white
@@ -112,7 +116,7 @@ ADC hardware channel:
 | Oil pressure | bar | 0.5 V = 0, 4.5 V = 10.34 (150 psi) | 0 | 6 |
 | Boost | bar | 0.5 V = −1, 4.5 V = 3 (relative; zero it with the engine off) | 0 | 1.5 |
 | EGT | °C | 0 V = 0, 5 V = 1000 | 0 | 800 |
-| Battery volts, Three-up | V | 0 V = −1.6, 5 V = 16.0 (two-point calibration) | 11 | 17 |
+| Battery volts, Three-up | V | 0 V = −1.6, 5 V = 16.0 (two-point calibration, see Battery voltage) | 11 | 17 |
 | Battery volts, Sub-dials | V | same | 10 | 16 |
 
 ## Warnings
@@ -126,6 +130,76 @@ Set these where the red zones start on the faces:
 | Boost | 1.1 bar | — |
 | EGT | 720 °C | — |
 | Battery volts | 15 V | 12 V |
+
+# Battery voltage
+
+The gauge can't take 12 V on an input, so the battery reaches the turbo gauge's AIN1 (pin 9) through a resistor
+divider, and the app turns the pin voltage back into battery volts.
+
+## The divider (as installed)
+
+| Part | From | To |
+|---|---|---|
+| R1 2.2 kΩ | the turbo gauge's red ignition feed (spliced where it joins pin 13) | pin 9 (AIN1, green wire) |
+| R2 1.0 kΩ | pin 9 | the turbo sensor ground bus |
+
+¼ W resistors are enough (about 4 mA; 41 mW in R1). The ignition feed means it draws nothing when parked.
+
+**Check it** with the gauge unplugged and the ignition on. Pin 9 to ground should read about 0.31 × battery
+(1.0 / (2.2 + 1.0)), e.g. 3.9 V at 12.5 V.
+- About full battery voltage: R2 has no ground.
+- About 0.69 × battery: R1 and R2 are swapped.
+
+## Why it needs two points
+
+The gauge's analog inputs pull up to 5 V through about 3.2 kΩ, even on Linear. With the gauge plugged in, that
+lifts the pin voltage above what the divider alone gives (measured: 3.8 V unplugged, 4.0 V plugged in). So the
+plain divider ratio (Range 0 to 16 V, from 5 V × 3.2) is wrong. Instead, measure two real points and let the
+app draw a straight line through them.
+
+## Measure
+
+You need a multimeter, ideally reading to 0.01 V. Take each pair of readings at the same moment, with the
+**gauge plugged in and powered**:
+- **Battery voltage:** across the battery terminals.
+- **Pin voltage:** back-probe the turbo gauge's connector, pin 9 (AIN1, green) to pin 14 (GND, black).
+
+| Point | Condition | Recorded (Dec 2026) |
+|---|---|---|
+| 1 | ignition on, engine off | battery 12.5 V, pin 9 4.0 V |
+| 2 | engine running (charging) | battery 13.91 V, pin 9 4.4 V |
+
+The further apart the two battery voltages, the better: engine off vs running gives about 1.4 V.
+
+## Calculate the Range
+
+```
+make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4
+Range min (0 V) = -1.60 V
+Range max (5 V) = 16.02 V
+```
+
+By hand: slope = (B2 − B1) / (P2 − P1); Range min = B1 − slope × P1; Range max = B1 + slope × (5 − P1).
+
+## Configure
+
+| Setting | Value |
+|---|---|
+| Sensor Type | ADC hardware channel AIN1 on the turbo gauge, Linear |
+| Units | V |
+| Range | min −1.6, max 16.0 (from the calculation) |
+| Display range | 11–17 (Three-up) or 10–16 (Sub-dials) |
+| Warnings | Low 12 V, High 15 V |
+
+## Verify
+
+Compare the gauge with the multimeter at the battery, engine off and running. As installed: 13.9 V running and
+about 12.7 V just after shutdown, matching the meter.
+
+- **Precision:** the pin readings matter most. 0.01 V on pin 9 shifts Range min by about 0.35 V, so re-measuring
+  both points to two decimals tightens the calibration.
+- **Top of the scale:** the input reaches 5 V at about 16 V battery, so the needle can't go past 16 even though the
+  Three-up dial runs to 17. For more headroom, change R2 to 820 Ω, then re-measure both points and recalculate.
 
 # Needle Configuration
 
