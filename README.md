@@ -72,19 +72,6 @@ make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4   # battery volts Range from two r
 `make check` prints the five smallest gaps per face, then PASS or FAIL. Use
 `cd gen && ../.venv/bin/python runcheck.py --min-gap N` for another threshold.
 
-## Scale steps
-
-Every tick is a round step, so the minor ticks are easy to read:
-
-| Reading | Three-up | Sub-dials |
-|---|---|---|
-| Water temp | 5 °C ticks, labels 60/80/100/115 | 5 °C ticks, labels every 10 |
-| Oil temp | 10 °C ticks, labels every 20 (50–150) | same |
-| Oil pressure | 1 bar | 1 bar |
-| Boost | 0.25 bar, labels every 0.5 | same |
-| EGT | 100 °C, labels every 200 | same |
-| Volts | 1 V, labels every 2 | same |
-
 ## Layout
 
 - `gen/`: generator, export and check scripts
