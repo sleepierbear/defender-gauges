@@ -1,7 +1,23 @@
 # Defender 110 Revv gauge faces
 
-Custom faces, needles and layers for two Revv 52 mm gauges in a 1997 Defender 110 300Tdi.
-Full project context, decisions, wiring and references are in **CLAUDE.md** (Claude Code reads it automatically).
+Custom faces, needles and layers for two [Revv](https://revvgauge.com) 52 mm digital gauges in a 1997 Land Rover
+Defender 110 300Tdi, drawn in the style of the original VDO instruments. A Python generator draws the faces as
+SVG and exports the PNG layers that are loaded into the Revv app.
+
+![Three-up faces: engine and turbo gauges, night (green) and day (white)](docs/images/threeup-sample.png)
+
+*The installed "Three-up" layout. Left pair, night: the engine gauge (water temp, oil temp, oil pressure) and the
+turbo gauge (boost, exhaust gas temp, battery volts). Right pair: the same in day mode. Needles at typical running
+values, placed from `needle_settings.csv` exactly as the app places them.*
+
+![The two Revv gauges installed in the dash next to the original VDO fuel gauge](resources/photos/installed-three-up-2026-12.jpg)
+
+*Installed, December 2026: the two Revv gauges replace the original volts and water gauges; the VDO fuel gauge
+on the right stays. (This photo shows the earlier oil temp labels, 50/75/100/125/150.)*
+
+- **Set up the app:** [docs/revv-app-setup.md](docs/revv-app-setup.md), also in the export zip as `HOW-TO.md`.
+- **Latest faces:** [export/defender-gauge-faces.zip](export/defender-gauge-faces.zip).
+- **Project context, decisions, wiring and references:** [CLAUDE.md](CLAUDE.md).
 
 ## What to install (macOS)
 
@@ -41,6 +57,7 @@ make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv
 make check      # label clearance: exits 1 if any label is < 4 design units from another marking (~1 min)
 make export     # out/: green/ + white/ + CSV + README + zip
 make preview    # export, then out/preview.png with needles placed from the CSV
+make sample     # export, then docs/images/threeup-sample.png (the image above)
 make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4   # battery volts Range from two readings (see the how-to)
 ```
 
