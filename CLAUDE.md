@@ -176,8 +176,8 @@ make export     # green/ + white/ + CSV + README + zip in out/
 make preview    # out/preview.png, needles placed from needle_settings.csv
 ```
 
-Measured on the Mac (26 Dec 2026): `make check` PASS, smallest gap 4.25 (Three-up engine, "75"); next is the
-Sub-dials EGT "bar" at 4.64.
+Measured on the Mac (26 Dec 2026, after the oil temp change): `make check` PASS, smallest gap 4.64 (Sub-dials EGT
+"bar"); Three-up engine 5.09.
 
 Git: made a git repo on 26 Dec 2026, to be pushed to Alex's GitHub. Work on branches and open PRs.
 
@@ -223,6 +223,9 @@ cask is 2.x and has no Narrow face; the 1.07.4 TTFs are in `fonts/`. Results aga
 ## Status (26 Dec 2026, updated)
 
 - Everything is installed and fully working: both gauges, all sensors including the Revv EGT kit.
+- Oil temp scale (Three-up and Sub-dials) changed from 12.5 °C ticks (labels 50/75/100/125/150) to 10 °C ticks
+  labelled 50/70/90/110/130/150, so every scale steps evenly. Range, red zone, needles and CSV unchanged.
+  Not yet in `export/defender-gauge-faces.zip` (pending the font decision: Arial Narrow vs Liberation first).
 - Three-up installed. The latest export adds white needles to the daylight set, keeps labels clear of ticks on
   every scale, strengthens the Three-up dividers, and mirrors the top-left icon/unit to match the top-right.
   Ticks, red zones, needles and CSV are unchanged from the installed version.

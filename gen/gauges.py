@@ -309,7 +309,7 @@ def main_subs_v2(gid, size, kind, emblem=None):
         g.icon("coolant", 200, SUB_ICON_Y, 1.15)
         g.text(200, SUB_UNIT_Y, "°C", 18, "font-weight:500")
         k = "water"
-        sub_dial_big(g, 122, 278, 68, "oiltemp", "oiltemp", "°C", {0: "50", 2: "75", 4: "100", 6: "125", 8: "150"}, n=8)
+        sub_dial_big(g, 122, 278, 68, "oiltemp", "oiltemp", "°C", {0: "50", 2: "70", 4: "90", 6: "110", 8: "130", 10: "150"}, n=10)
         sub_dial_big(g, 278, 278, 68, "oil", "oilpress", "bar", {0: "0", 2: "2", 4: "4", 6: "6"}, n=6)
         label = "Water temperature with oil temperature and oil pressure sub-dials"
     else:
@@ -380,7 +380,7 @@ def three_up_center(gid, size, kind, emblem=None):
     disc_glow(g)
     if kind == "engine":
         subs = [(-60, "coolant", "water_c", 11, {0: "60", 4: "80", 8: "100", 11: "115"}, "°C"),
-                (60, "oiltemp", "oiltemp", 8, {0: "50", 2: "75", 4: "100", 6: "125", 8: "150"}, "°C"),
+                (60, "oiltemp", "oiltemp", 10, {0: "50", 2: "70", 4: "90", 6: "110", 8: "130", 10: "150"}, "°C"),
                 (180, "oil", "oilpress", 6, {0: "0", 2: "2", 4: "4", 6: "6"}, "bar")]
         label = "Engine gauge: water temp, oil temp, oil pressure"
     else:
