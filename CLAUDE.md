@@ -129,7 +129,7 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 - `needle_settings.csv` uses the Revv app's field names (Alex, 26 Dec 2026): layout, gauge, meter, needle_image,
   center_x, center_y (px from the dial centre, y down), start_angle, end_angle, clockwise (yes/no), display_min,
   display_max, unit, needle_pivot_x, needle_pivot_y (fractions of the image from its top left). Sweep, image
-  size and px pivot columns were dropped: the app doesn't take them. `docs/revv-app-setup.md` is the human
+  size and px pivot columns were dropped: the app doesn't take them. `docs/how-to.md` is the human
   how-to with the same values; it ships in the zip as HOW-TO.md. `tests/test_needle_settings.py` checks the CSV
   against the generator geometry, `gauges.SPEC` and the reference needles. The old px pivot columns
   (`needle_pivot_from_image_centre`) were wrong for the app (Alex): it takes Needle Pivot X/Y fractions. Alex confirmed the app conventions:
@@ -156,12 +156,12 @@ gen/clearance.py, runcheck.py label-clearance test (runcheck exits 1 if any gap 
 gen/composite.py              rebuilds a gauge from exported layers + CSV (verification)
 gen/volts_cal.py              battery volts two-point calibration: Range min/max from two readings (make volts-cal)
 gen/preview.py                preview sheet of an export folder, needles placed from the CSV
-gen/readme_sample.py          README sample image (make sample -> docs/images/threeup-sample.png)
+gen/readme_sample.py          README sample images (make sample -> docs/images/threeup-sample.png, subdials-sample.png)
 resources/drawings/           Alex's Defender drawings (his own work)
 resources/photos/             original dash; installed Three-up gauges (Dec 2026)
 resources/needles-original/   reference needle PNGs (red) the app is set up with
 resources/needle_settings.csv needle settings for the app
-docs/revv-app-setup.md        Revv app how-to: meters, images (incl. dark mode glow), sensors, battery voltage calibration, needles
+docs/how-to.md                complete how-to, Claude-assisted and manual: get, customise, set up in the Revv app, calibrate volts
 docs/install-checklist.md     install checklist (to buy, to check, sources)
 docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
 resources/export_README.md    README shipped inside the export zip
