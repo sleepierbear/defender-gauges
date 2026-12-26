@@ -114,7 +114,7 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
   - front view: hand-built vector from `110-front-view-complex.png`, with the snorkel added, solid axle and round diff
 - **Land Rover marks:** the emblems are Alex's own Defender drawings. Alex considers adding the real logo to his own 
   gauges acceptable personal, non-commercial use, and may add it himself (e.g. as an extra layer above the disc, centred
-  at 0, 0, or in a blank-centre disc). Alex deleted the logo image he had supplied (26 Dec 2026); it is no longer in the project (it remains in the first git commit). The Defender body shape is
+  at 0, 0, or in a blank-centre disc). Alex deleted the logo image he had supplied (26 Dec 2026), and it was purged from the git history. The Defender body shape is
   fine: the UK High Court refused
   JLR's shape trademark.
 - Rejected along the way (don't bring back): generic car icons ("lost all essence of Defender"), "ENGINE"/"TURBO"
@@ -158,8 +158,6 @@ resources/drawings/           Alex's Defender drawings (his own work)
 resources/photos/             original dash; installed Three-up gauges (Dec 2026)
 resources/needles-original/   reference needle PNGs (red) the app is set up with
 resources/needle_settings.csv needle settings for the app
-resources/previews-history/   design-iteration previews, incl. the latest composite
-resources/history/            early generator version and early export README (superseded, for reference)
 docs/revv-app-setup.md        Revv app how-to: meters, images (incl. dark mode glow), sensors, battery voltage calibration, needles
 docs/install-checklist.md     install checklist (to buy, to check, sources)
 docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
@@ -189,7 +187,9 @@ make preview    # out/preview.png, needles placed from needle_settings.csv
 Measured on the Mac (26 Dec 2026, after the oil temp change): `make check` PASS, smallest gap 4.64 (Sub-dials EGT
 "bar"); Three-up engine 5.09.
 
-Git: made a git repo on 26 Dec 2026, to be pushed to Alex's GitHub. Work on branches and open PRs.
+Git: https://github.com/sleepierbear/defender-gauges (private), created 26 Dec 2026. Work on branches and open PRs.
+Removed 26 Dec 2026 (still in the initial commit if ever needed): `resources/history/` (early generator and
+export README) and `resources/previews-history/` (design-iteration previews; `make preview` makes a current one).
 
 The original design/build ran in a Linux sandbox; the canvas boards were published with the claude.ai artifact
 tools and are kept here in `canvas/project/` (replace only the `<svg>` gauges when updating a board).

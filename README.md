@@ -66,7 +66,7 @@ Every tick is a round step, so the minor ticks are easy to read:
 - `tests/`: unit tests
 - `fonts/`: Liberation Sans Narrow 1.07.4 TTFs
 - `resources/needle_settings.csv`: per-meter Revv app settings (columns named after the app's fields)
-- `resources/`: drawings, photos, reference needles, needle settings, history
+- `resources/`: drawings, photos, reference needles, the README shipped in the zip
 - `docs/`: Revv app setup how-to (`revv-app-setup.md`, shipped in the zip as HOW-TO.md), install checklist and wiring diagram (copies of the claude.ai pages)
 - `canvas/`: source of the claude.ai design canvas boards
 - `export/`: `defender-gauge-faces.zip` is the latest export; `defender-gauge-faces-2026-12-26-installed.zip` is the
