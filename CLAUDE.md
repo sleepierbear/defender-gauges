@@ -154,6 +154,7 @@ resources/needle_settings.csv needle settings for the app
 resources/previews-history/   design-iteration previews, incl. the latest composite
 resources/history/            early generator version and early export README (superseded, for reference)
 resources/reference/          Land Rover logo image Alex supplied (not used by the generator)
+docs/revv-app-setup.md        Revv app how-to: meters, images, sensors, needle settings per layout (Alex's draft, filled in)
 docs/install-checklist.md     install checklist (to buy, to check, sources)
 docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build notes)
 resources/export_README.md    README shipped inside the export zip
