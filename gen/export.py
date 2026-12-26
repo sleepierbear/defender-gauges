@@ -54,7 +54,7 @@ if __name__ == '__main__':
         export_set(os.path.join(root, name), lum, needle)
     shutil.copy(os.path.join(RES, 'needle_settings.csv'), os.path.join(root, 'needle_settings.csv'))
     shutil.copy(os.path.join(RES, 'export_README.md'), os.path.join(root, 'README.md'))
-    shutil.copy(os.path.join(HERE, '..', 'docs', 'revv-app-setup.md'), os.path.join(root, 'HOW-TO.md'))
+    shutil.copy(os.path.join(HERE, '..', 'docs', 'how-to.md'), os.path.join(root, 'HOW-TO.md'))
     if '--zip' in sys.argv:
         zp = os.path.join(root, 'defender-gauge-faces.zip')
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:

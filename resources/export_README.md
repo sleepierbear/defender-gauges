@@ -47,7 +47,7 @@ Red zones are red in both.
 | `subdials_egt_face.png` | Sub-dials, EGT gauge face (boost and battery volts sub-dials), 360 × 360 px |
 | `subdials_main_needle.png` | Sub-dials main needle, 53 × 168 px |
 | `subdials_sub_needle.png` | Sub-dials sub-dial needle, 17 × 58 px |
-| `HOW-TO.md` | Revv app setup, step by step |
+| `HOW-TO.md` | Complete how-to: get, customise, set up in the Revv app, calibrate volts |
 | `needle_settings.csv` | Per-meter app settings: Center X/Y, Start/End Angle, Clockwise, Display range, Needle Pivot X/Y |
 
 ## Layer order
@@ -57,6 +57,7 @@ Red zones are red in both.
 
 ## Setting up the Revv app
 
-See `HOW-TO.md`: every app setting per meter (centre, angles, direction, display range, needle pivot), the image
-layers, sensor channels, calibration ranges and warnings. `needle_settings.csv` has the same per-meter values,
+See `HOW-TO.md`, the complete guide (Claude-assisted and manual): every app setting per meter (centre, angles,
+direction, display range, needle pivot), the image layers, sensor channels, ranges, warnings and the battery volts
+calibration. `needle_settings.csv` has the same per-meter values,
 with columns named after the app's fields.
