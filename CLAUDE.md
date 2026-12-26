@@ -143,6 +143,8 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 
 ```
 CLAUDE.md                     this file
+CLAUDE.local.md               personal notes and private claude.ai links (git-ignored, local only)
+LICENSE, LICENSE-ART.md       MIT for code; CC BY-NC 4.0 for faces, drawings, photos, docs
 README.md, Makefile           install list; make venv / test / check / export / preview
 requirements.txt, .gitignore  (.venv/ and out/ are ignored)
 gen/gauges.py                 SVG generator: G class, scales, icons, SPEC ranges, all layouts, emblems
@@ -187,7 +189,9 @@ make preview    # out/preview.png, needles placed from needle_settings.csv
 Measured on the Mac (26 Dec 2026, after the oil temp change): `make check` PASS, smallest gap 4.64 (Sub-dials EGT
 "bar"); Three-up engine 5.09.
 
-Git: https://github.com/sleepierbear/defender-gauges (private), created 26 Dec 2026. Work on branches and open PRs.
+Git: https://github.com/sleepierbear/defender-gauges, created 26 Dec 2026. Commits use the GitHub no-reply email
+(repo-local git config). Before going public the history was rewritten: no logo, no Revv screenshots (now in
+`../revv-vendor-examples/`), no personal details or private links. Work on branches and open PRs.
 Removed 26 Dec 2026 (still in the initial commit if ever needed): `resources/history/` (early generator and
 export README) and `resources/previews-history/` (design-iteration previews; `make preview` makes a current one).
 
