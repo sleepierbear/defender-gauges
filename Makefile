@@ -14,8 +14,8 @@ export:           ## green/ + white/ + CSV + README + zip in $(OUT)/
 	cd gen && "$(PY)" export.py "$(CURDIR)/$(OUT)" --zip
 preview: export   ## $(OUT)/preview.png with needles placed from the CSV
 	cd gen && "$(PY)" preview.py "$(CURDIR)/$(OUT)"
-sample: export    ## docs/images/threeup-sample.png for the README (needles from the CSV)
-	cd gen && "$(PY)" readme_sample.py "$(CURDIR)/$(OUT)" "$(CURDIR)/docs/images/threeup-sample.png"
+sample: export    ## README images in docs/images/: Three-up and Sub-dials samples (needles from the CSV)
+	cd gen && "$(PY)" readme_sample.py "$(CURDIR)/$(OUT)" "$(CURDIR)/docs/images"
 volts-cal:        ## battery volts Range from two readings: make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4
 	cd gen && "$(PY)" volts_cal.py $(B1) $(P1) $(B2) $(P2)
 all: test check preview

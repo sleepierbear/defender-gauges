@@ -156,7 +156,7 @@ gen/clearance.py, runcheck.py label-clearance test (runcheck exits 1 if any gap 
 gen/composite.py              rebuilds a gauge from exported layers + CSV (verification)
 gen/volts_cal.py              battery volts two-point calibration: Range min/max from two readings (make volts-cal)
 gen/preview.py                preview sheet of an export folder, needles placed from the CSV
-gen/readme_sample.py          README sample image (make sample -> docs/images/threeup-sample.png)
+gen/readme_sample.py          README sample images (make sample -> docs/images/threeup-sample.png, subdials-sample.png)
 resources/drawings/           Alex's Defender drawings (his own work)
 resources/photos/             original dash; installed Three-up gauges (Dec 2026)
 resources/needles-original/   reference needle PNGs (red) the app is set up with

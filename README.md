@@ -15,6 +15,14 @@ values, placed from `needle_settings.csv` exactly as the app places them.*
 *Installed, December 2026: the two Revv gauges replace the original volts and water gauges; the VDO fuel gauge
 on the right stays. (This photo shows the earlier oil temp labels, 50/75/100/125/150.)*
 
+### Alternate layout: Sub-dials
+
+![Sub-dials faces: water and EGT gauges, night (green) and day (white)](docs/images/subdials-sample.png)
+
+*Not installed, but exported alongside the Three-up and set up the same way (see the how-to). A large 160° main
+scale with two 240° sub-dials. Water gauge: water temp, with oil temp and oil pressure sub-dials. EGT gauge:
+exhaust gas temp, with boost and battery volts sub-dials. Night left, day right; same running values.*
+
 - **Set up the app:** [docs/revv-app-setup.md](docs/revv-app-setup.md), also in the export zip as `HOW-TO.md`.
 - **Latest faces:** [export/defender-gauge-faces.zip](export/defender-gauge-faces.zip).
 - **Project context, decisions, wiring and references:** [CLAUDE.md](CLAUDE.md).
@@ -57,7 +65,7 @@ make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv
 make check      # label clearance: exits 1 if any label is < 4 design units from another marking (~1 min)
 make export     # out/: green/ + white/ + CSV + README + zip
 make preview    # export, then out/preview.png with needles placed from the CSV
-make sample     # export, then docs/images/threeup-sample.png (the image above)
+make sample     # export, then the README images: docs/images/threeup-sample.png, subdials-sample.png
 make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4   # battery volts Range from two readings (see the how-to)
 ```
 
