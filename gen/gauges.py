@@ -397,7 +397,9 @@ def three_up_center(gid, size, kind, emblem=None):
         g.parts.append(f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" stroke="{g.lum}" '
                        f'style="stroke-width:{DIVIDER_W};stroke-opacity:{DIVIDER_OP};stroke-linecap:butt"></line>')
     for c, icon, k, n, labs, unit in subs:
-        a0, a1 = (c + HALF, c - HALF) if c == 180 else (c - HALF, c + HALF)
+        # low to high: top-left rises clockwise, top-right and bottom rise anticlockwise,
+        # so both top scales peak at 12 o'clock and the bottom one rises left to right
+        a0, a1 = (c - HALF, c + HALF) if c == -60 else (c + HALF, c - HALF)
         zones(g, k, 200, 200, R + 6, a0, a1, 7)
         g.scale(200, 200, a0, a1, n, set(labs) | {0, n}, R, 24, 13, 7, 4.5, labs, 134, 22)
         # icon on the upper side of each top sector (mirror images left/right), icon left of unit at the bottom

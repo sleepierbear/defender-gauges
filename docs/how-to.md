@@ -93,13 +93,15 @@ The app works out the sweep from the start and end angles, so there is nothing e
 | Gauge | Meter | Center X | Center Y | Start Angle | End Angle | Clockwise |
 |---|---|---|---|---|---|---|
 | Engine | Water temp | 0 | 0 | 253 | 347 | on |
-| Engine | Oil temp | 0 | 0 | 13 | 107 | on |
+| Engine | Oil temp | 0 | 0 | 107 | 13 | **off** |
 | Engine | Oil pressure | 0 | 0 | 227 | 133 | **off** |
 | Turbo | Boost | 0 | 0 | 253 | 347 | on |
-| Turbo | EGT | 0 | 0 | 13 | 107 | on |
+| Turbo | EGT | 0 | 0 | 107 | 13 | **off** |
 | Turbo | Battery volts | 0 | 0 | 227 | 133 | **off** |
 
-Each scale covers 94°. The bottom readings (oil pressure, volts) rise left to right, which is anticlockwise.
+Each scale covers 94°. Both top scales rise towards 12 o'clock, so the top-left (water temp, boost) runs
+clockwise and the top-right (oil temp, EGT) anticlockwise. The bottom readings (oil pressure, volts) rise left to
+right, which is also anticlockwise.
 
 #### Sub-dials
 

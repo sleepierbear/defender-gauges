@@ -18,14 +18,14 @@ REF = {'threeup_needle.png': ((11, 148), (5.5, 146.7)),
        'subdials_sub_needle.png': ((17, 58), (8.5, 49.5))}
 
 # Geometry as drawn in gauges.py, in design units / degrees clockwise from 12 o'clock.
-# Three-up: sectors centred on -60, 60, 180 with half-width 47 (three_up_center); bottom sector runs anticlockwise.
+# Three-up: sectors centred on -60, 60, 180 with half-width 47 (three_up_center); top-right and bottom sectors run anticlockwise.
 # Sub-dials: main -80..80 (main_subs_v2); sub-dials -120..120 centred at (122, 278) and (278, 278) (sub_dial_big).
 EXPECT = {
     ('Three-up', 'engine', 'Water temp'):    ((0, 0), -107, -13, True, 'water_c'),
-    ('Three-up', 'engine', 'Oil temp'):      ((0, 0), 13, 107, True, 'oiltemp'),
+    ('Three-up', 'engine', 'Oil temp'):      ((0, 0), 107, 13, False, 'oiltemp'),
     ('Three-up', 'engine', 'Oil pressure'):  ((0, 0), 227, 133, False, 'oilpress'),
     ('Three-up', 'turbo', 'Boost'):          ((0, 0), -107, -13, True, 'boost'),
-    ('Three-up', 'turbo', 'EGT'):            ((0, 0), 13, 107, True, 'egt'),
+    ('Three-up', 'turbo', 'EGT'):            ((0, 0), 107, 13, False, 'egt'),
     ('Three-up', 'turbo', 'Battery volts'):  ((0, 0), 227, 133, False, 'volts_c'),
     ('Sub-dials', 'water', 'Water temp'):    ((0, 0), -80, 80, True, 'water'),
     ('Sub-dials', 'water', 'Oil temp'):      ((122 - 200, 278 - 200), -120, 120, True, 'oiltemp'),

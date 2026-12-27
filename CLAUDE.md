@@ -170,7 +170,7 @@ tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC an
 tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
-export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow)
+export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow, top-right scales reversed)
 export/defender-gauge-faces-2026-12-26-installed.zip  set loaded on the gauges before that
 ```
 
@@ -230,6 +230,13 @@ effect on macOS. Label fitting measures real rendered text, so it adapts to what
 - Install checklist (to buy, to check and set up, sources): `docs/install-checklist.md` (claude.ai link in `CLAUDE.local.md`)
 - Wiring diagram: `docs/wiring-diagram.html` (claude.ai link in `CLAUDE.local.md`)
 - Claude chats: "RevvGauge wiring scheme" (wiring, install, volts calibration) and this gauge-face design chat
+
+## Status (27 Dec 2026)
+
+- Three-up top-right scales (oil temp, EGT) reversed (Alex, 27 Dec 2026): they now rise anticlockwise, 107° → 13°,
+  so both top scales peak at 12 o'clock. Set in `three_up_center` (only the -60° sector runs clockwise). App: Start
+  107, End 13, Clockwise off. Only the four Three-up base PNGs changed; needles, glow, discs, Sub-dials identical.
+  Alex needs to re-load both Three-up bases and change those two meters' angles in the app.
 
 ## Status (26 Dec 2026, updated)
 

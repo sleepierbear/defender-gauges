@@ -12,7 +12,17 @@ Both folders use the same file names, sizes and positions, so `needle_settings.c
 Needles are red in `green/` and off-white (#f4f1e8) in `white/`, to match the original fuel gauge.
 Red zones are red in both.
 
-## Changes in this version (26 Dec 2026)
+## Changes in this version (27 Dec 2026)
+
+- Three-up: the top-right scale (oil temp on the engine gauge, EGT on the turbo gauge) now runs the other way,
+  rising anticlockwise from the 3 o'clock side to 12 o'clock. Both top scales now have their high end and red zone
+  at the top. Ticks, labels, ranges and red zones are otherwise the same.
+- **App change needed** for oil temp and EGT on the Three-up: Start Angle 107, End Angle 13, Clockwise off
+  (was 13 / 107 / on). `needle_settings.csv` and `HOW-TO.md` have the new values. Re-load
+  `threeup_engine_base.png` and `threeup_turbo_base.png` (green and white). Needle images, discs and glow are
+  unchanged; Sub-dials files are unchanged.
+
+## Changes on 26 Dec 2026
 
 - Oil temp scale (Three-up engine and Sub-dials water): 10 °C ticks, labelled 50/70/90/110/130/150, in place of
   12.5 °C ticks labelled 50/75/100/125/150, so each minor tick is a round number. Range and red zone (130–150)
@@ -21,8 +31,7 @@ Red zones are red in both.
   identical widths, so every label sits where it did; only some digit shapes differ, by a hair.
 - `HOW-TO.md` added. `needle_settings.csv` now uses the app's field names: Needle Pivot X/Y as fractions
   (Three-up 0.5 / 0.991) in place of px offsets; sweep and size columns dropped. Same values, same needle positions.
-- Needle images, discs and glow are unchanged, so no app settings change. For the installed Three-up, re-load only `threeup_engine_base.png` (green and white). Re-loading
-  `threeup_turbo_base.png` is optional: its scales are unchanged.
+- Needle images, discs and glow were unchanged, so no app settings changed.
 
 ## Earlier changes
 
