@@ -7,14 +7,15 @@ SVG and exports the PNG layers that are loaded into the Revv app.
 ![Three-up faces: engine and turbo gauges, night (green) and day (white)](docs/images/threeup-sample.png)
 
 *The installed "Three-up" layout. Left pair, night: the engine gauge (water temp, oil temp, oil pressure) and the
-turbo gauge (boost, exhaust gas temp, battery volts). Right pair: the same in day mode. Needles at typical running
+turbo gauge (boost, exhaust gas temp, battery volts), each reading on its own tinted panel. Right pair: the same in
+day mode, without the night glow. Needles at typical running
 values, placed from `needle_settings.csv` exactly as the app places them.*
 
 ![The two Revv gauges installed in the dash next to the original VDO fuel gauge](resources/photos/installed-three-up-2026-12.jpg)
 
 *Installed, December 2026: the two Revv gauges replace the original volts and water gauges; the VDO fuel gauge
-on the right stays. (This photo shows an earlier version: oil temp labelled 50/75/100/125/150, and the top-right scales rising
-clockwise.)*
+on the right stays. (This photo shows an earlier version: oil temp labelled 50/75/100/125/150, the top-right scales rising
+clockwise, and divider lines in place of the section panels.)*
 
 ### Alternate layout: Sub-dials
 

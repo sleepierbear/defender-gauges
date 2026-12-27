@@ -1,5 +1,5 @@
 """Rebuild each gauge from the exported layers and needle_settings.csv, exactly as the app would place them."""
-import csv, math, sys
+import csv, math, os, sys
 from PIL import Image
 def place_needle(canvas, needle_path, pivot_img, pivot_dial, angle):
     n = Image.open(needle_path).convert('RGBA')
@@ -29,7 +29,7 @@ def build(folder, rows, layout, gauge, values, disc=None, glow=True):
     base = {'Three-up': f'threeup_{gauge}_base.png', 'Sub-dials': f'subdials_{gauge}_face.png'}[layout]
     c = Image.new('RGBA', (360, 360), (0, 0, 0, 255))
     c = Image.alpha_composite(c, Image.open(f'{folder}/{base}').convert('RGBA'))
-    if layout == 'Three-up' and glow:
+    if layout == 'Three-up' and glow and os.path.exists(f'{folder}/threeup_glow.png'):
         gl = Image.open(f'{folder}/threeup_glow.png').convert('RGBA'); L = Image.new('RGBA', c.size); L.paste(gl, (180 - 108, 180 - 108)); c = Image.alpha_composite(c, L)
     for r in rows:
         if r['layout'] == layout and r['gauge'] == gauge:
