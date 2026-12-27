@@ -105,7 +105,9 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 - **Layouts kept** (in this order):
   1. **Three-up**: three 94° scales around a centre disc, with needles pivoting at the true dial centre under
      the disc. Engine gauge: water temp, oil temp, oil pressure. Turbo gauge: boost, EGT, volts.
-     Layers, bottom to top: base → glow → needles → disc (sheen or flat). **This is the installed layout.**
+     Sections are faintly tinted panels with dark gaps between them (`section_panel`, Alex chose this over divider
+     lines, 27 Dec 2026). Layers, bottom to top: base → glow (green set only; no light ring on white) → needles →
+     disc (sheen or flat). **This is the installed layout.**
   2. **Sub-dials**: 160° main scale plus two large 240° sub-dials. Water gauge: oil temp and oil pressure
      sub-dials. EGT gauge: boost and volts sub-dials. Hubs are drawn into the needle images.
   3. **One at a time**: single 240° faces (canvas only, not exported).
@@ -170,7 +172,8 @@ tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC an
 tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
-export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow, top-right scales reversed)
+export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow, top-right scales reversed,
+                              section panels, no white glow)
 export/defender-gauge-faces-2026-12-26-installed.zip  set loaded on the gauges before that
 ```
 
@@ -233,6 +236,9 @@ effect on macOS. Label fitting measures real rendered text, so it adapts to what
 
 ## Status (27 Dec 2026)
 
+- Three-up section panels replace the divider lines; `white/threeup_glow.png` is no longer exported (Alex: remove
+  the light ring from the white gauges). Only the four Three-up base PNGs changed; needles, discs, green glow, CSV
+  and Sub-dials are identical. `make check` PASS (Three-up engine 5.05, turbo 5.90).
 - Three-up top-right scales (oil temp, EGT) reversed (Alex, 27 Dec 2026): they now rise anticlockwise, 107° → 13°,
   so both top scales peak at 12 o'clock. Set in `three_up_center` (only the -60° sector runs clockwise). App: Start
   107, End 13, Clockwise off. Only the four Three-up base PNGs changed; needles, glow, discs, Sub-dials identical.

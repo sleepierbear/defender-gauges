@@ -43,6 +43,8 @@ def export_set(out, lum, needle):
             gauges.disc_top(g, em, sheen=sheen)
             to_png(svg_wrap(''.join(g.parts), 126, 126, '130 130 140 140'),
                    f'{out}/threeup_{kind}_disc_{"sheen" if sheen else "flat"}.png', lum, needle)
+    if out.rstrip('/').endswith('white'):
+        return  # the glow is a dark-mode (green) layer only; no light ring on the daylight set (Alex, 27 Dec 2026)
     g = G('gl')
     gauges.disc_glow(g)
     to_png(svg_wrap(''.join(g.parts), 216, 216, '80 80 240 240'), f'{out}/threeup_glow.png', lum, needle)

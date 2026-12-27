@@ -337,8 +337,27 @@ def main_subs_v2(gid, size, kind, emblem=None):
 # ---------------------------------------------------------------- Three-up (centre pivot)
 DISC_R = 66
 ICON_R = 96
-DIVIDER_W = 2.5
-DIVIDER_OP = 0.45
+# Section panels (Alex, 27 Dec 2026): each 120° section is a faintly tinted panel with a dark gap between panels,
+# in place of the old divider lines. Gap and radii in design units.
+PANEL_R0, PANEL_R1 = 72, 183
+PANEL_GAP = 7
+PANEL_FILL_OP = 0.07
+PANEL_EDGE_W = 1.2
+PANEL_EDGE_OP = 0.35
+
+
+def section_panel(g, a0, a1, gap=PANEL_GAP, r0=PANEL_R0, r1=PANEL_R1):
+    """Annular sector between the boundaries at a0 and a1 (degrees clockwise from 12), inset gap/2 each side."""
+    d0, d1 = math.degrees(gap / 2 / r0), math.degrees(gap / 2 / r1)
+    x0, y0 = pt(200, 200, r1, a0 + d1)
+    x1, y1 = pt(200, 200, r1, a1 - d1)
+    x2, y2 = pt(200, 200, r0, a1 - d0)
+    x3, y3 = pt(200, 200, r0, a0 + d0)
+    large = 1 if a1 - a0 > 180 else 0
+    g.parts.append(
+        f'<path d="M {f(x0)} {f(y0)} A {r1} {r1} 0 {large} 1 {f(x1)} {f(y1)} L {f(x2)} {f(y2)} '
+        f'A {r0} {r0} 0 {large} 0 {f(x3)} {f(y3)} Z" fill="{g.lum}" fill-opacity="{PANEL_FILL_OP}" stroke="{g.lum}" '
+        f'style="stroke-width:{PANEL_EDGE_W};stroke-opacity:{PANEL_EDGE_OP}"></path>')
 
 
 def disc_glow(g, r0=DISC_R):
@@ -392,10 +411,7 @@ def three_up_center(gid, size, kind, emblem=None):
         label = "Turbo gauge: boost, exhaust gas temp, volts"
     HALF, R = 47, 170
     for d in (0, 120, 240):
-        x1, y1 = pt(200, 200, 70, d)
-        x2, y2 = pt(200, 200, 184, d)
-        g.parts.append(f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" stroke="{g.lum}" '
-                       f'style="stroke-width:{DIVIDER_W};stroke-opacity:{DIVIDER_OP};stroke-linecap:butt"></line>')
+        section_panel(g, d, d + 120)
     for c, icon, k, n, labs, unit in subs:
         # low to high: top-left rises clockwise, top-right and bottom rise anticlockwise,
         # so both top scales peak at 12 o'clock and the bottom one rises left to right
