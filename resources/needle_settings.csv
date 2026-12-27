@@ -1,9 +1,9 @@
 layout,gauge,meter,needle_image,center_x,center_y,start_angle,end_angle,clockwise,display_min,display_max,unit,needle_pivot_x,needle_pivot_y
 Three-up,engine,Water temp,threeup_needle.png,0,0,253,347,yes,60,115,°C,0.500,0.991
-Three-up,engine,Oil temp,threeup_needle.png,0,0,13,107,yes,50,150,°C,0.500,0.991
+Three-up,engine,Oil temp,threeup_needle.png,0,0,107,13,no,50,150,°C,0.500,0.991
 Three-up,engine,Oil pressure,threeup_needle.png,0,0,227,133,no,0,6,bar,0.500,0.991
 Three-up,turbo,Boost,threeup_needle.png,0,0,253,347,yes,0,1.5,bar,0.500,0.991
-Three-up,turbo,EGT,threeup_needle.png,0,0,13,107,yes,0,800,°C,0.500,0.991
+Three-up,turbo,EGT,threeup_needle.png,0,0,107,13,no,0,800,°C,0.500,0.991
 Three-up,turbo,Battery volts,threeup_needle.png,0,0,227,133,no,11,17,V,0.500,0.991
 Sub-dials,water,Water temp,subdials_main_needle.png,0,0,280,80,yes,60,115,°C,0.500,0.842
 Sub-dials,water,Oil temp,subdials_sub_needle.png,-70.2,70.2,240,120,yes,50,150,°C,0.500,0.853

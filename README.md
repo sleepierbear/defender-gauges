@@ -13,7 +13,8 @@ values, placed from `needle_settings.csv` exactly as the app places them.*
 ![The two Revv gauges installed in the dash next to the original VDO fuel gauge](resources/photos/installed-three-up-2026-12.jpg)
 
 *Installed, December 2026: the two Revv gauges replace the original volts and water gauges; the VDO fuel gauge
-on the right stays. (This photo shows the earlier oil temp labels, 50/75/100/125/150.)*
+on the right stays. (This photo shows an earlier version: oil temp labelled 50/75/100/125/150, and the top-right scales rising
+clockwise.)*
 
 ### Alternate layout: Sub-dials
 
@@ -78,7 +79,7 @@ make volts-cal B1=12.5 P1=4.0 B2=13.91 P2=4.4   # battery volts Range from two r
 - `docs/`: the complete how-to (`how-to.md`, shipped in the zip as HOW-TO.md), install checklist and wiring diagram (copies of the claude.ai pages)
 - `canvas/`: source of the claude.ai design canvas boards
 - `export/`: `defender-gauge-faces.zip` is the latest export; `defender-gauge-faces-2026-12-26-installed.zip` is the
-  version loaded before the oil temp change
+  version loaded on the gauges on 26 Dec 2026, before the oil temp and top-right direction changes
 - `out/`: build output (not kept)
 
 ## Licence
