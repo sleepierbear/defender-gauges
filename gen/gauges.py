@@ -70,9 +70,9 @@ def fit_radius(txt, fs, a, r_max_ink, r_pref):
 class G:
     """Collects SVG for one gauge in a 400x400 viewBox.
 
-    black = True draws the night set: face and centre disc exactly #000000, with no gradient, panel tint, bezel
-    ring, sheen or glass highlight (Alex, 28 Dec 2026: on the gauge's screen even #2b2b2a visibly glows next to
-    the VDO fuel gauge). export.export_set switches it on for green/."""
+    black = True draws the night faces: background exactly #000000, with no gradient, panel tint, bezel ring or
+    glass highlight (Alex, 28 Dec 2026: on the gauge's screen even #2b2b2a visibly glows next to the VDO fuel
+    gauge). The centre disc is not affected: Alex wants it kept as it is. export.export_set sets it for green/."""
     black = False
 
     def __init__(self, gid, lum=LUM, needle=NEEDLE):
@@ -372,13 +372,6 @@ def section_panel(g, a0, a1, gap=PANEL_GAP, r0=PANEL_R0, r1=PANEL_R1):
 
 def disc_top(g, emblem=None, r=DISC_R, sheen=True):
     gid = g.gid
-    if g.black:  # night: plain black disc, so sheen and flat are the same image
-        g.parts.append(f'<circle cx="200" cy="200" r="{r + 2}" fill="#000000"></circle>')
-        if emblem == "trace":
-            emblem_trace(g, 199, 206, 94)
-        elif emblem == "front3":
-            emblem_front3(g, 200, 207, 70)
-        return
     g.parts.append(
         f'<defs><radialGradient id="{gid}dk" cx="38%" cy="32%" r="75%">'
         f'<stop offset="0%" style="stop-color:#1b1e1d"></stop>'

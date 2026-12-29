@@ -45,12 +45,20 @@ class NightFaces(unittest.TestCase):
             self.assertLess((px == 0).all(axis=1).mean(), 0.01, n)
 
     def test_threeup_night_has_no_grey(self):
-        """Every pixel of the Three-up night base and discs is black, green or red: nothing neutral that would glow."""
-        for n in FACES[:2] + [f'threeup_{k}_disc_{s}' for k in ('engine', 'turbo') for s in ('sheen', 'flat')]:
+        """Every pixel of the Three-up night bases is black, green or red: nothing neutral that would glow."""
+        for n in FACES[:2]:
             a = np.array(Image.open(os.path.join(self.green, n + '.png')).convert('RGBA')).astype(int)
             px = a[a[:, :, 3] == 255][:, :3]
             grey = (px.max(axis=1) > 8) & (px.max(axis=1) - px.min(axis=1) < 6)
             self.assertEqual(int(grey.sum()), 0, n)
+
+    def test_night_disc_keeps_its_shading(self):
+        """The centre disc stays domed dark grey at night (Alex: don't touch it), so sheen and flat differ."""
+        for k in ('engine', 'turbo'):
+            sheen, flat = (np.array(Image.open(os.path.join(self.green, f'threeup_{k}_disc_{s}.png')).convert('RGB'))
+                           for s in ('sheen', 'flat'))
+            self.assertFalse(np.array_equal(sheen, flat), k)
+            self.assertEqual(tuple(flat[20, 63]), (0x11, 0x14, 0x13), k)
 
     def test_no_glow_layer_and_same_files_in_both_sets(self):
         self.assertNotIn('threeup_glow.png', os.listdir(self.green))

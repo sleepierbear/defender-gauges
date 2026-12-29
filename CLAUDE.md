@@ -101,14 +101,14 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 - Colours: night set uses luminous green #4fe36a (matches the Rovers North speedo) with red needles #f2503f.
   Daylight/unlit set uses off-white #e9eee6 with **off-white needles #f4f1e8** (matches the fuel gauge).
   Red zones are #c8261b in both sets. The daylight face gradient runs #1e2120 → #0b0c0c; the
-  **night (green) background is pure #000000** with no glow, tint, bezel ring or sheen (`G.black`).
+  **night (green) background is pure #000000** with no glow, tint or bezel ring (`G.black`). The Three-up **centre disc keeps its
+  domed dark-grey look in both sets** (Alex: don't touch it).
 - Units: °C and bar.
 - **Layouts kept** (in this order):
   1. **Three-up**: three 94° scales around a centre disc, with needles pivoting at the true dial centre under
      the disc. Engine gauge: water temp, oil temp, oil pressure. Turbo gauge: boost, EGT, volts.
      Sections are faintly tinted panels with dark gaps between them (`section_panel`, Alex chose this over divider
-     lines, 27 Dec 2026). Layers, bottom to top: base → needles → disc (sheen or flat; both plain black
-     in green). No glow layer in either set. **This is the installed layout.**
+     lines, 27 Dec 2026). Layers, bottom to top: base → needles → disc (sheen or flat). No glow layer in either set. **This is the installed layout.**
   2. **Sub-dials**: 160° main scale plus two large 240° sub-dials. Water gauge: oil temp and oil pressure
      sub-dials. EGT gauge: boost and volts sub-dials. Hubs are drawn into the needle images.
   3. **One at a time**: single 240° faces (canvas only, not exported).
@@ -239,9 +239,10 @@ effect on macOS. Label fitting measures real rendered text, so it adapts to what
 ## Status (28 Dec 2026)
 
 - Night set made pure black (Alex: no green halo or light, to look like the real gauges; his night photo showed the
-  screen lighting up even dark greys: the bezel ring looked silver and the disc navy). `threeup_glow.png` and `disc_glow` removed.
-  Changed: the four green faces and four green discs; needles, `white/` and CSV are pixel-identical. Thin green section
-  outlines kept. Alex needs to re-load the green Three-up bases and discs and delete the glow image in the app.
+  screen lighting up even dark greys: the bezel ring looked silver). `threeup_glow.png` and `disc_glow` removed.
+  Changed: the four green faces only; discs, needles, `white/` and CSV are pixel-identical. A black disc was tried and
+  rejected: Alex likes the centre as it is. Thin green section
+  outlines kept. Alex needs to re-load the green Three-up bases and delete the glow image in the app.
 
 ## Status (27 Dec 2026)
 

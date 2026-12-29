@@ -14,12 +14,11 @@ Red zones are red in both. `green/` has a pure black (#000000) background with n
 ## Changes on 28 Dec 2026
 
 - Night (`green/`) faces now have a pure black background: no green halo, panel tint, face gradient, glass highlight or
-  bezel ring, to match the original fuel gauge at night. The Three-up centre discs are plain black too (sheen and
-  flat are the same image in `green/`). The thin green section outlines stay.
+  bezel ring, to match the original fuel gauge at night. The Three-up centre discs are
+  unchanged. The thin green section outlines stay.
 - **App change needed:** `threeup_glow.png` is gone. Delete it in the app, or set "Show Image" off in dark mode; the
   halo stays if it is left loaded.
-- Re-load from `green/`: both `threeup_*_base.png` and your chosen `threeup_*_disc_*.png` (Sub-dials: both faces).
-  Needles, `white/` and `needle_settings.csv` are unchanged.
+- Re-load from `green/`: both `threeup_*_base.png` (Sub-dials: both faces). Discs, needles, `white/` and `needle_settings.csv` are unchanged.
 
 ## Changes on 27 Dec 2026 (second update)
 

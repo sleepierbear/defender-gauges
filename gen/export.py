@@ -25,19 +25,11 @@ def svg_wrap(inner, w, h, vb):
 
 
 def export_set(out, lum, needle):
-    G.black = os.path.basename(out.rstrip('/')) == 'green'  # night set: pure black face and disc
-    try:
-        _export_set(out, lum, needle)
-    finally:
-        G.black = False
-
-
-def _export_set(out, lum, needle):
     os.makedirs(out, exist_ok=True)
     for fn in os.listdir(out):  # a layer that is no longer exported must not linger into the zip
         if fn.endswith('.png'):
             os.remove(os.path.join(out, fn))
-    with face_only():
+    with face_only(black=os.path.basename(out.rstrip('/')) == 'green'):  # night faces: pure black; discs unchanged
         to_png(gauges.three_up_center('te', 360, 'engine', 'trace'), f'{out}/threeup_engine_base.png', lum, needle)
         to_png(gauges.three_up_center('tt', 360, 'turbo', 'front3'), f'{out}/threeup_turbo_base.png', lum, needle)
         to_png(gauges.main_subs_v2('sw', 360, 'water', 'trace'), f'{out}/subdials_water_face.png', lum, needle)

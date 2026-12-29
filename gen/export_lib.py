@@ -9,11 +9,15 @@ def to_png(svg_markup, path, lum, needle='#f2503f', size=None, viewbox=None):
     subprocess.run(['rsvg-convert', '-o', path], input=s.encode(), check=True)
 
 class face_only:
-    """Context manager: suppress needles, hubs and the centre disc so only the base face is drawn."""
+    """Context manager: suppress needles, hubs and the centre disc so only the base face is drawn.
+    black=True draws it on a pure black background (the green night set)."""
+    def __init__(self, black=False):
+        self.black = black
     def __enter__(self):
-        self.saved = (G.needle_at, G.hub, gauges.disc_top)
+        self.saved = (G.needle_at, G.hub, gauges.disc_top, G.black)
+        G.black = self.black
         G.needle_at = lambda *a, **k: None
         G.hub = lambda *a, **k: None
         gauges.disc_top = lambda *a, **k: None
     def __exit__(self, *e):
-        G.needle_at, G.hub, gauges.disc_top = self.saved
+        G.needle_at, G.hub, gauges.disc_top, G.black = self.saved
