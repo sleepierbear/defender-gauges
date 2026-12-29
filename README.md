@@ -59,7 +59,7 @@ export zip as `HOW-TO.md`).
 
 ```
 make venv       # once: .venv with the Python packages
-make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv vs generator and needles, night faces
+make test       # fast unit tests: runcheck pass/fail logic, needle_settings.csv vs generator and needles, exported faces and discs
 make check      # label clearance: exits 1 if any label is < 4 design units from another marking (~1 min)
 make export     # out/: green/ + white/ + CSV + README + zip
 make preview    # export, then out/preview.png with needles placed from the CSV

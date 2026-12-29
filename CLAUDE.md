@@ -108,7 +108,8 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
   1. **Three-up**: three 94° scales around a centre disc, with needles pivoting at the true dial centre under
      the disc. Engine gauge: water temp, oil temp, oil pressure. Turbo gauge: boost, EGT, volts.
      Sections are faintly tinted panels with dark gaps between them (`section_panel`, Alex chose this over divider
-     lines, 27 Dec 2026). Layers, bottom to top: base → needles → disc (sheen or flat). No glow layer in either set. **This is the installed layout.**
+     lines, 27 Dec 2026). Layers, bottom to top: base → needles → disc (sheen only; Alex dropped the
+     flat version, 28 Dec 2026). No glow layer in either set. **This is the installed layout.**
   2. **Sub-dials**: 160° main scale plus two large 240° sub-dials. Water gauge: oil temp and oil pressure
      sub-dials. EGT gauge: boost and volts sub-dials. Hubs are drawn into the needle images.
   3. **One at a time**: single 240° faces (canvas only, not exported).
@@ -170,7 +171,7 @@ docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build n
 resources/export_README.md    README shipped inside the export zip
 tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
 tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC and reference needles
-tests/test_night_faces.py     green set: black background, no greys on Three-up, no glow file
+tests/test_night_faces.py     green set: black background, no greys on Three-up, no glow file; only sheen discs exported
 tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)

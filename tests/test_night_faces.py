@@ -53,12 +53,17 @@ class NightFaces(unittest.TestCase):
             self.assertEqual(int(grey.sum()), 0, n)
 
     def test_night_disc_keeps_its_shading(self):
-        """The centre disc stays domed dark grey at night (Alex: don't touch it), so sheen and flat differ."""
+        """The centre disc stays domed dark grey at night (Alex: don't touch it): lit top left, darker bottom right."""
         for k in ('engine', 'turbo'):
-            sheen, flat = (np.array(Image.open(os.path.join(self.green, f'threeup_{k}_disc_{s}.png')).convert('RGB'))
-                           for s in ('sheen', 'flat'))
-            self.assertFalse(np.array_equal(sheen, flat), k)
-            self.assertEqual(tuple(flat[20, 63]), (0x11, 0x14, 0x13), k)
+            a = np.array(Image.open(os.path.join(self.green, f'threeup_{k}_disc_sheen.png')).convert('RGB')).astype(int)
+            lit, dark = a[25:30, 40:50].mean(), a[105:110, 70:80].mean()  # clear of the emblem
+            self.assertGreater(lit, 20, k)
+            self.assertGreater(lit, dark + 8, k)
+
+    def test_only_the_sheen_disc_is_exported(self):
+        for d in (self.green, self.white):
+            self.assertEqual(sorted(f for f in os.listdir(d) if '_disc_' in f),
+                             ['threeup_engine_disc_sheen.png', 'threeup_turbo_disc_sheen.png'])
 
     def test_no_glow_layer_and_same_files_in_both_sets(self):
         self.assertNotIn('threeup_glow.png', os.listdir(self.green))

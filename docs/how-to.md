@@ -133,8 +133,7 @@ Layers from the bottom: base, the needles, then the centre disc on top.
    the white one and off for the green; in dark mode, the reverse. Set both to "Flatten onto background".
 2. **No glow layer.** The night background is pure black, like the original gauges. If you loaded
    `threeup_glow.png` from an earlier export, delete it in the app (or set "Show Image" off in both modes).
-3. **Centre disc.** Upload the two discs (`threeup_<gauge>_disc_sheen.png` or `_disc_flat.png`), 126 × 126,
-   centred. Same "Show Image" setup as the bases, but set "Flatten onto background" to **No**, so the disc sits
+3. **Centre disc.** Upload the two discs (`threeup_<gauge>_disc_sheen.png`, green and white), 126 × 126, centred. Same "Show Image" setup as the bases, but set "Flatten onto background" to **No**, so the disc sits
    above the needles and hides their roots.
 
 #### Sub-dials

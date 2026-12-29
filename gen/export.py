@@ -41,11 +41,10 @@ def export_set(out, lum, needle):
         else:
             recolour(src, f'{out}/{n}.png', needle)
     for kind, em in (('engine', 'trace'), ('turbo', 'front3')):
-        for sheen in (True, False):
-            g = G('d' + kind[0] + ('s' if sheen else 'f'))
-            gauges.disc_top(g, em, sheen=sheen)
-            to_png(svg_wrap(''.join(g.parts), 126, 126, '130 130 140 140'),
-                   f'{out}/threeup_{kind}_disc_{"sheen" if sheen else "flat"}.png', lum, needle)
+        g = G('d' + kind[0])
+        gauges.disc_top(g, em)
+        to_png(svg_wrap(''.join(g.parts), 126, 126, '130 130 140 140'),
+               f'{out}/threeup_{kind}_disc_sheen.png', lum, needle)
 
 
 if __name__ == '__main__':

@@ -370,7 +370,7 @@ def section_panel(g, a0, a1, gap=PANEL_GAP, r0=PANEL_R0, r1=PANEL_R1):
         f'style="stroke-width:{PANEL_EDGE_W};stroke-opacity:{PANEL_EDGE_OP}"></path>')
 
 
-def disc_top(g, emblem=None, r=DISC_R, sheen=True):
+def disc_top(g, emblem=None, r=DISC_R):
     gid = g.gid
     g.parts.append(
         f'<defs><radialGradient id="{gid}dk" cx="38%" cy="32%" r="75%">'
@@ -381,13 +381,6 @@ def disc_top(g, emblem=None, r=DISC_R, sheen=True):
         f'<stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.045"></stop>'
         f'<stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"></stop></radialGradient></defs>')
     g.parts.append(f'<circle cx="200" cy="200" r="{r + 2}" fill="#050505"></circle>')
-    if not sheen:
-        g.parts.append(f'<circle cx="200" cy="200" r="{r}" fill="#111413" stroke="#2b2b2a" style="stroke-width:2"></circle>')
-        if emblem == "trace":
-            emblem_trace(g, 199, 206, 94)
-        elif emblem == "front3":
-            emblem_front3(g, 200, 207, 70)
-        return
     g.parts.append(f'<circle cx="200" cy="200" r="{r}" fill="url(#{gid}dk)"></circle>')
     g.parts.append(f'<path d="M {f(200 - (r - 1.5))} 200 A {r - 1.5} {r - 1.5} 0 0 1 200 {f(200 - (r - 1.5))}" fill="none" stroke="#5a5f5d" style="stroke-width:2;stroke-linecap:round;stroke-opacity:0.35"></path>')
     g.parts.append(f'<path d="M {f(200 + (r - 1.5))} 200 A {r - 1.5} {r - 1.5} 0 0 1 200 {f(200 + (r - 1.5))}" fill="none" stroke="#000000" style="stroke-width:2.5;stroke-linecap:round;stroke-opacity:0.8"></path>')
