@@ -6,13 +6,22 @@ Two layouts, two gauges each. The original fuel gauge stays as it is.
 
 - `green/` — lit (night) mode: luminous green markings, matching the Rovers North speedo.
 - `white/` — daylight or unlit mode: the same files with off-white markings (#e9eee6).
-  No glow layer: the glow is for dark mode only, so it is in `green/` alone.
 
 Both folders use the same file names, sizes and positions, so `needle_settings.csv` applies to either.
 Needles are red in `green/` and off-white (#f4f1e8) in `white/`, to match the original fuel gauge.
-Red zones are red in both.
+Red zones are red in both. `green/` has a pure black (#000000) background with no glow.
 
-## Changes in this version (27 Dec 2026, second update)
+## Changes on 28 Dec 2026
+
+- Night (`green/`) faces now have a pure black background: no green halo, panel tint, face gradient, glass highlight or
+  bezel ring, to match the original fuel gauge at night. The Three-up centre discs are
+  unchanged. The thin green section outlines stay.
+- **App change needed:** `threeup_glow.png` is gone. Delete it in the app, or set "Show Image" off in dark mode; the
+  halo stays if it is left loaded.
+- Re-load from `green/`: both `threeup_*_base.png` (Sub-dials: both faces). Discs, needles, `white/` and `needle_settings.csv` are unchanged.
+- The flat centre discs (`threeup_*_disc_flat.png`) are no longer included; use the sheen discs.
+
+## Changes on 27 Dec 2026 (second update)
 
 - Three-up: each section is now a faintly tinted panel with a dark gap between panels, in place of the thin divider
   lines, so the three readings stand apart more clearly. Re-load `threeup_engine_base.png` and
@@ -54,12 +63,11 @@ Red zones are red in both.
 
 | File | What it is |
 |---|---|
-| `threeup_engine_base.png` | Three-up engine gauge, bottom layer: dial for water temp, oil temp, oil pressure, no glow, 360 × 360 px |
-| `threeup_turbo_base.png` | Three-up turbo gauge, bottom layer: dial for boost, EGT, battery volts, no glow, 360 × 360 px |
+| `threeup_engine_base.png` | Three-up engine gauge, bottom layer: dial for water temp, oil temp, oil pressure, 360 × 360 px |
+| `threeup_turbo_base.png` | Three-up turbo gauge, bottom layer: dial for boost, EGT, battery volts, 360 × 360 px |
 | `threeup_needle.png` | Three-up middle layer: the one needle for all six readings (no hub; its root hides under the disc) |
-| `threeup_glow.png` | `green/` only. Three-up, second layer (dark mode): green light spilling out from under the disc, 216 × 216 px, centred on the dial: offset 0, 0. Same file for both gauges |
-| `threeup_engine_disc_sheen.png` / `threeup_engine_disc_flat.png` | Three-up engine gauge, top layer: centre disc with side-view emblem, with or without the domed sheen. 126 × 126 px, centred on the dial: offset 0, 0 |
-| `threeup_turbo_disc_sheen.png` / `threeup_turbo_disc_flat.png` | Three-up turbo gauge, top layer: centre disc with front-view emblem, with or without the domed sheen. 126 × 126 px, centred on the dial: offset 0, 0 |
+| `threeup_engine_disc_sheen.png` | Three-up engine gauge, top layer: centre disc with side-view emblem and a subtle domed sheen. 126 × 126 px, centred on the dial: offset 0, 0 |
+| `threeup_turbo_disc_sheen.png` | Three-up turbo gauge, top layer: centre disc with front-view emblem and a subtle domed sheen. 126 × 126 px, centred on the dial: offset 0, 0 |
 | `subdials_water_face.png` | Sub-dials, water temp gauge face (oil temp and oil pressure sub-dials), 360 × 360 px |
 | `subdials_egt_face.png` | Sub-dials, EGT gauge face (boost and battery volts sub-dials), 360 × 360 px |
 | `subdials_main_needle.png` | Sub-dials main needle, 53 × 168 px |
@@ -69,7 +77,7 @@ Red zones are red in both.
 
 ## Layer order
 
-- Three-up: base dial (bottom), then the glow, then the three needles, then one centre disc (top): sheen or flat.
+- Three-up: base dial (bottom), then the three needles, then the centre disc (top).
 - Sub-dials: face (bottom), then the needles. Their hubs are drawn into the needle images.
 
 ## Setting up the Revv app

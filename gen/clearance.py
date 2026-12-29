@@ -1,5 +1,5 @@
 """Measure the real rendered gap (design units, 400-unit dial) between every text element
-and every other marking on a face. Needles, hubs, glow, glass and the face background are ignored."""
+and every other marking on a face. Needles, hubs, glass and the face background are ignored."""
 import re, subprocess, sys, io
 import numpy as np, cv2
 from PIL import Image
@@ -7,7 +7,7 @@ SC = 4  # render at 1600 px for 0.25-unit precision
 
 def classify(p):
     if p.startswith('<text'): return 'text'
-    if 'stop-color:#1e2120' in p or 'gl)"' in p or 'stroke-width:4;stroke-opacity' in p: return 'bg'
+    if 'stop-color:#1e2120' in p or 'gl)"' in p: return 'bg'
     if 'fill="{{needle}}"' in p or 'fill="#0a0a0a"' in p or 'stroke="#262626"' in p: return 'needle'
     return 'mark'
 
