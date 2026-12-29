@@ -1,5 +1,5 @@
 """README sample images, night (green) and day (white), needles at typical running values:
-  threeup-sample.png   the installed Three-up layout: engine and turbo gauges (glow in night mode only)
+  threeup-sample.png   the installed Three-up layout: engine and turbo gauges
   subdials-sample.png  the alternate Sub-dials layout: water and EGT gauges
 
     python3 readme_sample.py EXPORTDIR OUTDIR
@@ -23,9 +23,7 @@ def masked(img):
 
 
 def threeup(folder, rows, gauge):
-    # the glow is a dark-mode (green) layer only, as in the how-to
-    return masked(build(folder, rows, 'Three-up', gauge, VALUES, f'threeup_{gauge}_disc_sheen.png',
-                        glow=folder.endswith('green')))
+    return masked(build(folder, rows, 'Three-up', gauge, VALUES, f'threeup_{gauge}_disc_sheen.png'))
 
 
 def subdials(folder, rows, gauge):

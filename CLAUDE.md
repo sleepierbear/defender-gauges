@@ -100,14 +100,15 @@ places would tighten the calibration: 0.01 V on pin 9 shifts the 0 V setting by 
 - Classic Defender/VDO look: matte black face, condensed numerals, ISO-style pictograms, red zones.
 - Colours: night set uses luminous green #4fe36a (matches the Rovers North speedo) with red needles #f2503f.
   Daylight/unlit set uses off-white #e9eee6 with **off-white needles #f4f1e8** (matches the fuel gauge).
-  Red zones are #c8261b in both sets. The face gradient runs #1e2120 → #0b0c0c.
+  Red zones are #c8261b in both sets. The daylight face gradient runs #1e2120 → #0b0c0c; the
+  **night (green) background is pure #000000** with no glow, tint, bezel ring or sheen (`G.black`).
 - Units: °C and bar.
 - **Layouts kept** (in this order):
   1. **Three-up**: three 94° scales around a centre disc, with needles pivoting at the true dial centre under
      the disc. Engine gauge: water temp, oil temp, oil pressure. Turbo gauge: boost, EGT, volts.
      Sections are faintly tinted panels with dark gaps between them (`section_panel`, Alex chose this over divider
-     lines, 27 Dec 2026). Layers, bottom to top: base → glow (green set only; no light ring on white) → needles →
-     disc (sheen or flat). **This is the installed layout.**
+     lines, 27 Dec 2026). Layers, bottom to top: base → needles → disc (sheen or flat; both plain black
+     in green). No glow layer in either set. **This is the installed layout.**
   2. **Sub-dials**: 160° main scale plus two large 240° sub-dials. Water gauge: oil temp and oil pressure
      sub-dials. EGT gauge: boost and volts sub-dials. Hubs are drawn into the needle images.
   3. **One at a time**: single 240° faces (canvas only, not exported).
@@ -169,11 +170,12 @@ docs/wiring-diagram.html      wiring diagram page (pinout, app settings, build n
 resources/export_README.md    README shipped inside the export zip
 tests/test_runcheck.py        unit tests for runcheck's pass/fail logic (measurement stubbed)
 tests/test_needle_settings.py needle_settings.csv vs generator geometry, SPEC and reference needles
+tests/test_night_faces.py     green set: black background, no greys on Three-up, no glow file
 tests/test_volts_cal.py       volts calibration maths, incl. the installed points (-1.6 / 16.0)
 fonts/                        Liberation Sans Narrow 1.07.4 TTFs (from Debian fonts-liberation_1.07.4-11) + licence
 canvas/project/               source of the design canvas boards (Claude design .dc.html + canvas.json)
 export/defender-gauge-faces.zip  latest export (oil temp 10 °C ticks, Arial Narrow, top-right scales reversed,
-                              section panels, no white glow)
+                              section panels, pure black night set, no glow)
 export/defender-gauge-faces-2026-12-26-installed.zip  set loaded on the gauges before that
 ```
 
@@ -233,6 +235,13 @@ effect on macOS. Label fitting measures real rendered text, so it adapts to what
 - Install checklist (to buy, to check and set up, sources): `docs/install-checklist.md` (claude.ai link in `CLAUDE.local.md`)
 - Wiring diagram: `docs/wiring-diagram.html` (claude.ai link in `CLAUDE.local.md`)
 - Claude chats: "RevvGauge wiring scheme" (wiring, install, volts calibration) and this gauge-face design chat
+
+## Status (28 Dec 2026)
+
+- Night set made pure black (Alex: no green halo or light, to look like the real gauges; his night photo showed the
+  screen lighting up even dark greys: the bezel ring looked silver and the disc navy). `threeup_glow.png` and `disc_glow` removed.
+  Changed: the four green faces and four green discs; needles, `white/` and CSV are pixel-identical. Thin green section
+  outlines kept. Alex needs to re-load the green Three-up bases and discs and delete the glow image in the app.
 
 ## Status (27 Dec 2026)
 

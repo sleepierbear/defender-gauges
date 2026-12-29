@@ -25,7 +25,18 @@ def svg_wrap(inner, w, h, vb):
 
 
 def export_set(out, lum, needle):
+    G.black = os.path.basename(out.rstrip('/')) == 'green'  # night set: pure black face and disc
+    try:
+        _export_set(out, lum, needle)
+    finally:
+        G.black = False
+
+
+def _export_set(out, lum, needle):
     os.makedirs(out, exist_ok=True)
+    for fn in os.listdir(out):  # a layer that is no longer exported must not linger into the zip
+        if fn.endswith('.png'):
+            os.remove(os.path.join(out, fn))
     with face_only():
         to_png(gauges.three_up_center('te', 360, 'engine', 'trace'), f'{out}/threeup_engine_base.png', lum, needle)
         to_png(gauges.three_up_center('tt', 360, 'turbo', 'front3'), f'{out}/threeup_turbo_base.png', lum, needle)
@@ -43,11 +54,6 @@ def export_set(out, lum, needle):
             gauges.disc_top(g, em, sheen=sheen)
             to_png(svg_wrap(''.join(g.parts), 126, 126, '130 130 140 140'),
                    f'{out}/threeup_{kind}_disc_{"sheen" if sheen else "flat"}.png', lum, needle)
-    if out.rstrip('/').endswith('white'):
-        return  # the glow is a dark-mode (green) layer only; no light ring on the daylight set (Alex, 27 Dec 2026)
-    g = G('gl')
-    gauges.disc_glow(g)
-    to_png(svg_wrap(''.join(g.parts), 216, 216, '80 80 240 240'), f'{out}/threeup_glow.png', lum, needle)
 
 
 if __name__ == '__main__':

@@ -127,16 +127,14 @@ Light mode is the default config; toggle the moon icon to switch to the dark-mod
 light mode and `green/` in dark mode. Both folders have the same file names, sizes and positions.
 
 #### 3-Up / Thirds
-Layers from the bottom: base, glow (dark mode only), the needles, then the centre disc on top.
+Layers from the bottom: base, the needles, then the centre disc on top.
 
 1. **Base.** Upload the white and green bases (`threeup_<gauge>_base.png`). In light mode set "Show Image" on for
    the white one and off for the green; in dark mode, the reverse. Set both to "Flatten onto background".
-2. **Dark mode glow.** Upload `green/threeup_glow.png` (216 × 216, centred: offset 0, 0). It's the green light
-   spilling out from under the disc, and the same file serves both gauges. There is no white glow: the daylight set has
-   no light ring. Set "Show Image" on in dark mode and
-   off in light mode, and set "Flatten onto background", so it sits on the base, under the needles.
+2. **No glow layer.** The night background is pure black, like the original gauges. If you loaded
+   `threeup_glow.png` from an earlier export, delete it in the app (or set "Show Image" off in both modes).
 3. **Centre disc.** Upload the two discs (`threeup_<gauge>_disc_sheen.png` or `_disc_flat.png`), 126 × 126,
-   centred. Same "Show Image" setup as the bases, but set "Flatten onto background" to **No**, so the disc sits
+   centred. In `green/` the two are the same plain black disc. Same "Show Image" setup as the bases, but set "Flatten onto background" to **No**, so the disc sits
    above the needles and hides their roots.
 
 #### Sub-dials

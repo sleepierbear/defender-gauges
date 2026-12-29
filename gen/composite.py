@@ -25,12 +25,10 @@ def pivot_in_image(path, row):
     with Image.open(path) as im:
         w, h = im.size
     return ((float(row['needle_pivot_x']) - 0.5) * w, (float(row['needle_pivot_y']) - 0.5) * h)
-def build(folder, rows, layout, gauge, values, disc=None, glow=True):
+def build(folder, rows, layout, gauge, values, disc=None):
     base = {'Three-up': f'threeup_{gauge}_base.png', 'Sub-dials': f'subdials_{gauge}_face.png'}[layout]
     c = Image.new('RGBA', (360, 360), (0, 0, 0, 255))
     c = Image.alpha_composite(c, Image.open(f'{folder}/{base}').convert('RGBA'))
-    if layout == 'Three-up' and glow and os.path.exists(f'{folder}/threeup_glow.png'):
-        gl = Image.open(f'{folder}/threeup_glow.png').convert('RGBA'); L = Image.new('RGBA', c.size); L.paste(gl, (180 - 108, 180 - 108)); c = Image.alpha_composite(c, L)
     for r in rows:
         if r['layout'] == layout and r['gauge'] == gauge:
             n = f"{folder}/{r['needle_image']}"

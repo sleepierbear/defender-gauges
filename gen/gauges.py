@@ -68,7 +68,12 @@ def fit_radius(txt, fs, a, r_max_ink, r_pref):
 
 
 class G:
-    """Collects SVG for one gauge in a 400x400 viewBox."""
+    """Collects SVG for one gauge in a 400x400 viewBox.
+
+    black = True draws the night set: face and centre disc exactly #000000, with no gradient, panel tint, bezel
+    ring, sheen or glass highlight (Alex, 28 Dec 2026: on the gauge's screen even #2b2b2a visibly glows next to
+    the VDO fuel gauge). export.export_set switches it on for green/."""
+    black = False
 
     def __init__(self, gid, lum=LUM, needle=NEEDLE):
         self.gid, self.lum, self.needle = gid, lum, needle
@@ -77,6 +82,9 @@ class G:
     # ---- body -------------------------------------------------------------
     def body(self):
         g = self.gid
+        if self.black:
+            self.parts.append('<circle cx="200" cy="200" r="198" fill="#000000"></circle>')
+            return
         self.parts.append(
             f'<defs>'
             f'<radialGradient id="{g}f" cx="50%" cy="45%" r="55%">'
@@ -92,6 +100,8 @@ class G:
         )
 
     def glass(self):
+        if self.black:
+            return
         self.parts.append(
             f'<path d="M 60 120 A 170 170 0 0 1 250 30 L 230 70 A 140 140 0 0 0 85 150 Z" fill="url(#{self.gid}gl)"></path>'
         )
@@ -289,7 +299,7 @@ def egt(gid, size):
 
 # ---------------------------------------------------------------- Sub-dials
 def sub_dial_big(g, cx, cy, r, icon, k, unit, labs, n=8):
-    g.parts.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{r}" fill="#090a0a" stroke="#2b2b2a" style="stroke-width:2"></circle>')
+    g.parts.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{r}" fill="{'#000000' if g.black else '#090a0a'}" stroke="#2b2b2a" style="stroke-width:2"></circle>')
     zones(g, k, cx, cy, r - 6, -120, 120, 6)
     g.scale(cx, cy, -120, 120, n, set(range(0, n + 1, 2)), r - 10, 13, 8, 5.5, 3.5, labs, r - 32, 14)
     g.icon(icon, cx, cy + r * 0.50, 0.56)
@@ -356,19 +366,19 @@ def section_panel(g, a0, a1, gap=PANEL_GAP, r0=PANEL_R0, r1=PANEL_R1):
     large = 1 if a1 - a0 > 180 else 0
     g.parts.append(
         f'<path d="M {f(x0)} {f(y0)} A {r1} {r1} 0 {large} 1 {f(x1)} {f(y1)} L {f(x2)} {f(y2)} '
-        f'A {r0} {r0} 0 {large} 0 {f(x3)} {f(y3)} Z" fill="{g.lum}" fill-opacity="{PANEL_FILL_OP}" stroke="{g.lum}" '
+        f'A {r0} {r0} 0 {large} 0 {f(x3)} {f(y3)} Z" fill="{g.lum}" fill-opacity="{0 if g.black else PANEL_FILL_OP}" stroke="{g.lum}" '
         f'style="stroke-width:{PANEL_EDGE_W};stroke-opacity:{PANEL_EDGE_OP}"></path>')
-
-
-def disc_glow(g, r0=DISC_R):
-    for i in range(14):
-        rr = r0 + 1 + i * 3.6
-        op = 0.20 * (1 - i / 14) ** 2
-        g.parts.append(f'<circle cx="200" cy="200" r="{f(rr)}" fill="none" stroke="{g.lum}" style="stroke-width:4;stroke-opacity:{op:.3f}"></circle>')
 
 
 def disc_top(g, emblem=None, r=DISC_R, sheen=True):
     gid = g.gid
+    if g.black:  # night: plain black disc, so sheen and flat are the same image
+        g.parts.append(f'<circle cx="200" cy="200" r="{r + 2}" fill="#000000"></circle>')
+        if emblem == "trace":
+            emblem_trace(g, 199, 206, 94)
+        elif emblem == "front3":
+            emblem_front3(g, 200, 207, 70)
+        return
     g.parts.append(
         f'<defs><radialGradient id="{gid}dk" cx="38%" cy="32%" r="75%">'
         f'<stop offset="0%" style="stop-color:#1b1e1d"></stop>'
@@ -398,7 +408,6 @@ def disc_top(g, emblem=None, r=DISC_R, sheen=True):
 def three_up_center(gid, size, kind, emblem=None):
     g = G(gid)
     g.body()
-    disc_glow(g)
     if kind == "engine":
         subs = [(-60, "coolant", "water_c", 11, {0: "60", 4: "80", 8: "100", 11: "115"}, "°C"),
                 (60, "oiltemp", "oiltemp", 10, {0: "50", 2: "70", 4: "90", 6: "110", 8: "130", 10: "150"}, "°C"),
@@ -450,7 +459,7 @@ def emblem_front3(g, cx, cy, height=68.0, sw=1.8):
     s = height / (H1 - H0)
     ox = cx - (W0 + W1) / 2 * s
     oy = cy - (H0 + H1) / 2 * s
-    lum, dark = g.lum, "#0d0e0e"
+    lum, dark = g.lum, "#000000" if g.black else "#0d0e0e"
     w = sw / s
     wt = sw * 0.72 / s
     st = f'fill="none" stroke="{lum}" style="stroke-width:{f(w)};stroke-linejoin:round;stroke-linecap:round"'
